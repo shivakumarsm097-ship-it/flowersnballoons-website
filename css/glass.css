@@ -161,6 +161,14 @@ p{color:var(--ink-mute);}
   background:
     linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
     url('../images/hero-bg.webp?v=1c4ff491') center/cover no-repeat!important;
+  /* AVIF where supported (93 KB vs 162 KB WebP); browsers without image-set type() keep the line above */
+  background-image:linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
+    image-set(url('../images/hero-bg.avif') type('image/avif'), url('../images/hero-bg.webp?v=1c4ff491') type('image/webp'))!important;
+}
+/* Phones: 800px-wide hero (47 KB AVIF) instead of the 1200px one */
+@media (max-width:700px){
+  .hero,.lp-hero{background-image:linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
+    image-set(url('../images/hero-bg-800.avif') type('image/avif'), url('../images/hero-bg-800.webp') type('image/webp'))!important;}
 }
 .hero::after,.lp-hero::after{display:none!important;}
 .hero-dots{opacity:.25;}

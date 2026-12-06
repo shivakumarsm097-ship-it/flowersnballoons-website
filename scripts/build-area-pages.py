@@ -418,7 +418,7 @@ def shell_parts():
     # favicon block: .ico, SVG, Apple touch icon, manifest, theme colour
     favicon = re.search(r'(  <link rel="icon"[^>]*>\n)+(  <link rel="apple-touch-icon"[^>]*>\n)?(  <link rel="manifest"[^>]*>\n)?(  <meta name="theme-color"[^>]*>\n)?', t).group(0)
     footer_logo = re.search(r'<footer style="background:var\(--text\);.*?(<img src="images/logo\.svg[^>]*>)', t, re.S).group(1)
-    fonts_to_css = t[t.index('  <link rel="preconnect"'):t.index('  <link rel="preload" href="css/style.min.css"')]
+    fonts_to_css = t[t.index('  <!-- Self-hosted fonts'):t.index('  <link rel="preload" href="css/style.min.css"')]
     fonts_to_css = fonts_to_css.replace("  </style>\n  </script>\n", "  </style>\n")
     styles = t[t.index('  <link rel="preload" href="css/style.min.css"'):t.index('<noscript><link rel="stylesheet" href="css/style.min.css"></noscript>') + len('<noscript><link rel="stylesheet" href="css/style.min.css"></noscript>')]
     tail_css = re.findall(r'  <link rel="stylesheet" href="css/(?:theme|glass)\.css[^>]*>\n', t)

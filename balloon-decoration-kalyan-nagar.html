@@ -26,10 +26,13 @@
   <meta name="geo.placename" content="Kalyan Nagar, Bangalore">
   <title>Balloon Decoration in Kalyan Nagar, Bangalore | Flowers N Balloons</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'" data-font>
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <!-- Self-hosted fonts (Inter, Space Grotesk; latin subset, variable weight). No Google Fonts request. -->
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  </style>
 
   <!-- Critical CSS -->
   <style>
@@ -52,6 +55,8 @@
     .lp-hero h1{color:#fff;font-size:clamp(1.9rem,5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:12px;}
   </style>
 
+  <link rel="preload" as="image" href="images/hero-bg-800.avif" type="image/avif" media="(max-width:700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-bg.avif" type="image/avif" media="(min-width:701px)" fetchpriority="high">
     <link rel="preload" href="css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/style.min.css"></noscript>
 
@@ -158,7 +163,7 @@
 }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=77cce383">
-  <link rel="stylesheet" href="css/glass.css?v=8985ce9d">
+  <link rel="stylesheet" href="css/glass.css?v=e586954e">
 </head>
 <body>
 
