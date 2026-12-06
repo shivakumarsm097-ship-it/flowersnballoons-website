@@ -112,12 +112,13 @@
   }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=77cce383">
-  <link rel="stylesheet" href="css/glass.css?v=e586954e">
+  <link rel="stylesheet" href="css/glass.css?v=c478b443">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Promo Bar -->
-  <div class="promo-bar" role="banner">
+  <div class="promo-bar" role="region" aria-label="Offer">
     🎉 Decoration for Every Occasion — <a href="/contact">Book Now &rarr;</a>
   </div>
 
@@ -161,7 +162,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ===== HERO ===== -->
     <section class="hero" aria-label="Hero section">
       <div class="hero-dots" aria-hidden="true"></div>
@@ -597,7 +598,7 @@
             </div>
           </div>
           <div class="footer-col">
-            <h4>Quick Links</h4>
+            <h2 class="footer-h">Quick Links</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/about">About Us</a></li>
@@ -607,7 +608,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Our Services</h4>
+            <h2 class="footer-h">Our Services</h2>
             <ul>
               <li><a href="/services#decorations">Flower &amp; Balloon Decor</a></li>
               <li><a href="/services#photography">Photography</a></li>
@@ -626,7 +627,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Contact</h4>
+            <h2 class="footer-h">Contact</h2>
             <div class="footer-ci">
               <span class="footer-ci-icon" aria-hidden="true">📱</span>
               <div class="footer-ci-text"><a href="tel:+918867121207">+91 8867121207</a></div>
@@ -661,11 +662,13 @@
   </footer>
 
   <!-- WhatsApp Float -->
+  <aside aria-label="WhatsApp chat">
   <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore+%28from+your+home+page%29"
      class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <span class="wa-float-icon" aria-hidden="true">💬</span>
     <span class="wa-float-text">WhatsApp Us</span>
   </a>
+  </aside>
 
   <!-- Mobile contact bar (shown under 768px; replaces the WhatsApp float there) -->
   <nav class="cta-bar" aria-label="Quick contact">

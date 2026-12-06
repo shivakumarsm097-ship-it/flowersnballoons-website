@@ -381,7 +381,7 @@ a.lp-feat:hover{border-color:var(--magenta)!important;transform:translateY(-2px)
 .error-title{color:var(--ink-hi)!important;}
 .error-desc{color:var(--ink-mute)!important;}
 .quick-links{border-radius:var(--radius-lg)!important;}
-.quick-links h3{color:var(--magenta)!important;}
+.quick-links h3,.quick-links h2{color:var(--magenta)!important;}
 .quick-links ul{list-style:none;}
 .quick-links ul li a{background:#fff!important;border:1px solid var(--glass-line)!important;color:var(--ink)!important;}
 .quick-links ul li a:hover{border-color:var(--magenta)!important;color:var(--magenta)!important;}
@@ -494,3 +494,36 @@ dialog.lb::backdrop{background:rgba(20,8,24,.96);}
 @media (min-width:640px){
   .testimonials-grid.is-collapsed>.testi-card:nth-child(n+7){display:none;}
 }
+
+/* ── Accessibility ── */
+/* Skip link: hidden until focused with the keyboard */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:2000;padding:12px 18px;border-radius:12px;background:var(--plum);color:#fff!important;font:600 .95rem/1.2 var(--font);box-shadow:0 8px 24px rgba(43,21,48,.3);}
+.skip-link:focus{top:12px;}
+main:focus{outline:none;}
+/* Visible keyboard focus everywhere; marigold on the dark bands */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible,select:focus-visible,input[type="checkbox"]:focus-visible{outline:3px solid var(--magenta);outline-offset:2px;}
+:is(.footer,.hero,.lp-hero,.promo-bar,.page-hero,footer,.lp-header,.cta-band) :is(a,button):focus-visible{outline-color:var(--marigold);}
+/* Footer column headings are h2 now (were h4): keep the old look */
+.footer-col h2.footer-h{color:#fff!important;font-size:.9rem!important;font-weight:600!important;line-height:1.4;margin:0 0 12px;letter-spacing:normal;}
+/* Tap targets of at least 44px */
+.btn,.btn-sm{min-height:44px;}
+.hamburger{min-width:44px;min-height:44px;justify-content:center;align-items:center;}
+.social-a{width:44px!important;height:44px!important;}
+.lp-logo{min-height:44px;}
+.footer-col ul li{margin-bottom:0!important;}
+.footer-col ul li a,.footer-ci-text a,.footer-legal a,.breadcrumb a,.info-body a{display:inline-flex;align-items:center;min-height:44px;}
+.footer-areas a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;}
+/* Links inside running text are underlined, not told apart by colour alone */
+main :is(p,li,td,dd) > a:not(.btn):not([class*="btn"]){text-decoration:underline;text-underline-offset:2px;}
+/* Services "at a glance" items are h3 now (were h4): keep the old look */
+.svc-item h3{font-size:.825rem!important;line-height:1.3;margin:0;font-weight:600;color:var(--ink-hi)!important;}
+.skip-link{min-height:44px;display:inline-flex;align-items:center;}
+.input{min-height:44px;}
+.nav a,.promo-bar a,.ty-logo,.info-card a,.footer-col ul li a{display:inline-flex;align-items:center;min-height:44px;}
+.footer-col ul li a{min-width:44px;}
+a[href^="tel:"]:not(p a):not(.btn):not(.cta-bar a){display:inline-flex;align-items:center;min-height:44px;}
+.ty-footer p a{text-decoration:underline;text-underline-offset:2px;}
+.breadcrumb a{min-width:44px;justify-content:center;}
+.social-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+a.svc-tag{min-height:44px;}
+footer p a:not(.btn){text-decoration:underline;text-underline-offset:2px;}

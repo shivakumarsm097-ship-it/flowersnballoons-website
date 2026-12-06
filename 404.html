@@ -53,7 +53,7 @@
 
     /* Quick links */
     .quick-links{background:var(--bg-light);border-radius:16px;padding:24px;text-align:left;}
-    .quick-links h3{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:14px;}
+    .quick-links h2{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:14px;}
     .quick-links ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
     .quick-links ul li a{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;color:var(--text);padding:10px 14px;background:#fff;border-radius:10px;border:1px solid #f0e0f0;transition:border-color .2s,color .2s;}
     .quick-links ul li a:hover{border-color:var(--primary);color:var(--primary);}
@@ -62,9 +62,10 @@
     footer{text-align:center;padding:20px;font-size:.8rem;color:var(--text-light);border-top:1px solid #f0e0f0;}
     footer a{color:var(--primary);}
   </style>
-  <link rel="stylesheet" href="css/glass.css?v=e586954e">
+  <link rel="stylesheet" href="css/glass.css?v=c478b443">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="header">
     <a href="/" class="logo" aria-label="Flowers N Balloons Home">
@@ -73,7 +74,7 @@
     </a>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="error-wrap">
       <div class="error-num">404</div>
       <div class="error-emoji">🎈</div>
@@ -86,7 +87,7 @@
       </div>
 
       <div class="quick-links">
-        <h3>Quick Links</h3>
+        <h2>Quick Links</h2>
         <ul>
           <li><a href="/">🏠 Home</a></li>
           <li><a href="/about">💜 About Us</a></li>

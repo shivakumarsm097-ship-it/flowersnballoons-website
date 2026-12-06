@@ -422,7 +422,7 @@ def shell_parts():
     fonts_to_css = fonts_to_css.replace("  </style>\n  </script>\n", "  </style>\n")
     styles = t[t.index('  <link rel="preload" href="css/style.min.css"'):t.index('<noscript><link rel="stylesheet" href="css/style.min.css"></noscript>') + len('<noscript><link rel="stylesheet" href="css/style.min.css"></noscript>')]
     tail_css = re.findall(r'  <link rel="stylesheet" href="css/(?:theme|glass)\.css[^>]*>\n', t)
-    header = t[t.index("  <!-- Minimal Header for LP -->"):t.index("  <main>")]
+    header = t[t.index("  <!-- Minimal Header for LP -->"):t.index("  <main")]
     form = t[t.index('            <form class="js-quote-form" novalidate aria-label="Birthday decoration quote form">'):t.index("          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- ===== WHAT'S INCLUDED")]
     first_script = '  <script src="js/lead-alert.js' if '  <script src="js/lead-alert.js' in t else '  <script src="js/main.min.js'
     scripts = t[t.index(first_script):t.index("</body>")]
@@ -585,8 +585,9 @@ def build():
 
 {"".join(jsonld(s) for s in schema)}{tail_css}</head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-{header}  <main>
+{header}  <main id="main" tabindex="-1">
     <!-- ===== AREA HERO ===== -->
     <section class="lp-hero" aria-label="Decoration in {name} hero">
       <div class="container">
@@ -696,10 +697,12 @@ def build():
     </div>
   </footer>
 
+  <aside aria-label="WhatsApp chat">
   <a href="https://wa.me/918867121207?text={wa_text}" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp for decoration in {name}">
     <span class="wa-float-icon" aria-hidden="true">💬</span>
     <span class="wa-float-text">WhatsApp Us</span>
   </a>
+  </aside>
 
   <!-- Mobile contact bar (shown under 768px; replaces the WhatsApp float there) -->
   <nav class="cta-bar" aria-label="Quick contact">
