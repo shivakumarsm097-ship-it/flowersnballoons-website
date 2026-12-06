@@ -472,3 +472,44 @@
     });
   });
 })();
+
+/* === TESTIMONIALS ===
+   Phones: the cards scroll sideways, so the strip gets a label and can be
+   scrolled with the keyboard. Wider screens: with more than 6 reviews,
+   the rest sit behind a "Show all reviews" button. Card format and how
+   to add reviews: docs/TESTIMONIALS.md */
+(function () {
+  document.querySelectorAll('.testimonials-grid').forEach(function (grid, n) {
+    var cards = grid.querySelectorAll('.testi-card');
+    function label() {
+      // Only the phone layout (flex strip) scrolls; the desktop grid can overhang a few px from card shadows
+      if (getComputedStyle(grid).display === 'flex' && grid.scrollWidth > grid.clientWidth + 20) {
+        grid.setAttribute('tabindex', '0');
+        grid.setAttribute('role', 'region');
+        grid.setAttribute('aria-label', 'Client reviews, ' + cards.length + ' in all. Scroll sideways for more.');
+      } else {
+        grid.removeAttribute('tabindex');
+        grid.removeAttribute('role');
+        grid.removeAttribute('aria-label');
+      }
+    }
+    label();
+    // The full stylesheet loads after this runs, so watch the strip's size rather than the page load
+    if ('ResizeObserver' in window) new ResizeObserver(label).observe(grid);
+    else window.addEventListener('resize', label, { passive: true });
+
+    if (cards.length <= 6) return;
+    if (!grid.id) grid.id = 'reviews-list-' + n;
+    grid.classList.add('is-collapsed');
+    var wrap = document.createElement('p');
+    wrap.className = 'testi-more';
+    wrap.innerHTML = '<button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="' + grid.id + '">Show all ' + cards.length + ' reviews</button>';
+    grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    var btn = wrap.firstChild;
+    btn.addEventListener('click', function () {
+      var collapsed = grid.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? 'Show all ' + cards.length + ' reviews' : 'Show fewer reviews';
+    });
+  });
+})();
