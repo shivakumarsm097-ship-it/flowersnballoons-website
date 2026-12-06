@@ -22,6 +22,11 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 - [ ] **Search Console** > URL inspection: request indexing for `https://flowersnballoons.com/lp-babyshower`. Its title was hidden by a broken tag until now.
 - [ ] **GA4**: create the custom dimensions and mark the key events listed in `docs/MEASUREMENT.md` ("One-time setup in GA4"). Then confirm events in DebugView.
 
+## 2b. Leads dashboard
+
+- [ ] Do the one-time setup in `docs/LEADS_DASHBOARD.md`: paste the Apps Script into the "Flowers N Balloons – Website Leads" Sheet, deploy it as a web app, and get its URL into `js/main.js`.
+- [ ] Share the Sheet and the dashboard only with staff who follow up on leads. Each viewer needs access to the Sheet to see numbers.
+
 ## 3. Lead alerts on WhatsApp (optional)
 
 - [ ] Get a CallMeBot API key (instructions at the top of `js/lead-alert.js`). Then add it yourself on GitHub: open `js/lead-alert.js`, click the pencil icon, paste the key into `CALLMEBOT_APIKEY` and commit. Do not send the key to anyone, Claude included.

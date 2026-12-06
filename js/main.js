@@ -284,6 +284,31 @@
 })();
 
 
+/* === LEADS SHEET (owner's private Google Sheet) ===
+   Every enquiry that passes validation is also added as a row to the owner's
+   "Website Leads" Google Sheet through a Google Apps Script web app, which
+   only appends rows: nobody can read the Sheet through this URL.
+   Setup: docs/LEADS_DASHBOARD.md. Until LEADS_SHEET_URL is set, nothing is sent. */
+(function () {
+  var LEADS_SHEET_URL = '';   // e.g. 'https://script.google.com/macros/s/XXXX/exec'
+  if (!LEADS_SHEET_URL) return;
+  var KEYS = ['name', 'phone', 'email', 'event_type', 'event_date', 'guests', 'services', 'budget', 'message'];
+  document.addEventListener('fnb:lead', function (e) {
+    try {
+      var form = e.detail && e.detail.form;
+      if (!form) return;
+      var fd = new FormData(form);
+      var body = new URLSearchParams();
+      KEYS.forEach(function (k) { body.append(k, String(fd.get(k) || '').trim()); });
+      body.append('page', location.pathname || '/');
+      body.append('form', form.getAttribute('aria-label') || '');
+      // no-cors + keepalive: fire-and-forget, survives the redirect to the thank-you page
+      fetch(LEADS_SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {});
+    } catch (err) { /* saving to the Sheet must never break the form */ }
+  });
+})();
+
+
 /* === FORM VALIDATION & SUBMIT === */
 (function () {
   var PHONE = '918867121207';

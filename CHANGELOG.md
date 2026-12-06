@@ -6,6 +6,7 @@ All notable changes to flowersnballoons.com. Newest first.
 
 ### Added
 - **Quote forms**: "Number of Guests" on every form (same ranges as the contact page: Under 25 to 500+), and a "Services Needed" picker where visitors tap any of 20 services. Decoration pages pre-tick Decorations. Both are optional and appear in the enquiry email, the WhatsApp alert and the WhatsApp fallback message.
+- **Leads dashboard**: each enquiry can also be saved to a private Google Sheet through an add-only Apps Script (`scripts/leads-sheet-apps-script.gs`), read by a private Claude dashboard. Off until the owner sets `LEADS_SHEET_URL`. See `docs/LEADS_DASHBOARD.md`. The privacy policy now says enquiries are saved to a private Google Sheet.
 
 ## 6 December 2026: site redesign (merged in #2)
 
