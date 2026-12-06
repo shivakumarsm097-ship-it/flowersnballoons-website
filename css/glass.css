@@ -439,3 +439,12 @@ body > footer a{color:var(--magenta)!important;}
 /* Homepage services list: first 8 shown, rest behind "Show All 22 Services" */
 .services-all-list.is-collapsed .svc-tag:nth-child(n+9){display:none;}
 @media (max-width:480px){.services-all-list{grid-template-columns:1fr 1fr;gap:10px;}.services-all-list .svc-tag{padding-left:8px;padding-right:8px;font-size:.85rem;}}
+
+/* Quote forms: long submit labels wrap instead of spilling out (seen at 360px) */
+.js-quote-form [type="submit"]{white-space:normal;line-height:1.25;text-align:center;}
+/* Shown when the form service fails: call / WhatsApp fallback */
+.form-fail{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdecea;border:1px solid #f5c2bd;color:var(--ink);text-align:left;}
+.form-fail strong{display:block;color:#b3261e;font-size:1rem;}
+.form-fail p{margin:4px 0 10px;font-size:.9rem;color:var(--ink)!important;}
+.form-fail-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.form-fail-actions .btn{flex:1 1 150px;min-height:44px;white-space:normal;}

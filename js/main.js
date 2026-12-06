@@ -182,6 +182,7 @@
      fallback so no lead is ever lost even if the backend is down.
      Set to '<railway-domain>/webhooks/web-form' after deploy. */
   var BACKEND_FORM_URL = '';
+  var PHONE = '918867121207';
 
   function postToBackend(form) {
     if (!BACKEND_FORM_URL) return;
@@ -203,71 +204,137 @@
     } catch (e) {}
   }
 
-  document.querySelectorAll('.js-quote-form').forEach(form => {
-    const successMsg = form.querySelector('.form-success-msg');
+  // Local date as YYYY-MM-DD (event dates can't be in the past)
+  var d = new Date();
+  var TODAY = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
-    form.addEventListener('submit', e => {
+  // Accept "+91 98765 43210", "098765 43210", "9876543210": keep the 10-digit mobile number
+  function normPhone(v) {
+    var n = v.replace(/\D/g, '');
+    if (n.length === 12 && n.indexOf('91') === 0) n = n.slice(2);
+    else if (n.length === 11 && n.charAt(0) === '0') n = n.slice(1);
+    return n;
+  }
+
+  function errFor(form, field) {
+    return form.querySelector('.field-err[data-err="' + field.name + '"]');
+  }
+
+  function check(form, field) {
+    var val = field.value.trim();
+    var msg = '';
+    if (!val) {
+      msg = 'This field is required.';
+    } else if (field.dataset.pattern) {
+      var test = field.type === 'tel' ? normPhone(val) : val;
+      if (!new RegExp(field.dataset.pattern).test(test)) msg = field.dataset.patternMsg || 'Invalid format.';
+    } else if (field.type === 'date' && val < TODAY) {
+      msg = 'Please choose today or a future date.';
+    }
+    var err = errFor(form, field);
+    if (err) { err.textContent = msg; err.classList.toggle('show', !!msg); }
+    field.classList.toggle('is-error', !!msg);
+    if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  // Shown when the form service fails: the visitor's details go straight to WhatsApp instead
+  function showFailure(form) {
+    var box = form.querySelector('.form-fail');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'form-fail';
+      box.setAttribute('role', 'alert');
+      form.appendChild(box);
+    }
+    var f = new FormData(form);
+    var lines = ['Hi, I tried to send an enquiry on your website but it did not go through.'];
+    [['Name', 'name'], ['Phone', 'phone'], ['Event', 'event_type'], ['Date', 'event_date'], ['Budget', 'budget'], ['Details', 'message']].forEach(function (p) {
+      var v = (f.get(p[1]) || '').toString().trim();
+      if (v) lines.push(p[0] + ': ' + v);
+    });
+    lines.push('Page: ' + location.pathname);
+    var wa = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+    box.innerHTML = '<strong>Sorry, your enquiry didn’t send.</strong>' +
+      '<p>Please reach us directly. We reply fast, 9 AM – 9 PM.</p>' +
+      '<div class="form-fail-actions">' +
+      '<a class="btn btn-primary" href="tel:+' + PHONE + '">Call +91 8867121207</a>' +
+      '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
+      '</div>';
+    box.hidden = false;
+  }
+
+  document.querySelectorAll('.js-quote-form').forEach(function (form) {
+    var fields = form.querySelectorAll('[data-required]');
+
+    fields.forEach(function (field) {
+      // Tie each field to its error text for screen readers
+      var err = errFor(form, field);
+      if (err && field.id) {
+        err.id = field.id + '-err';
+        field.setAttribute('aria-describedby', err.id);
+      }
+      if (field.type === 'date') field.min = TODAY;
+      // Check a field when the visitor leaves it (only once they've typed something)
+      field.addEventListener('blur', function () { if (field.value.trim() || field.classList.contains('is-error')) check(form, field); });
+      // Clear the error as soon as the value becomes valid
+      field.addEventListener('input', function () { if (field.classList.contains('is-error')) check(form, field); });
+      field.addEventListener('change', function () { if (field.classList.contains('is-error')) check(form, field); });
+    });
+
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      let valid = true;
+      var firstBad = null;
+      fields.forEach(function (field) { if (!check(form, field) && !firstBad) firstBad = field; });
+      if (firstBad) { firstBad.focus(); return; }
 
-      form.querySelectorAll('[data-required]').forEach(field => {
-        const err = form.querySelector('.field-err[data-err="' + field.name + '"]');
-        const val = field.value.trim();
-        let msg = '';
+      // Honeypot: real visitors never see or tick this box
+      var hp = form.querySelector('[name="botcheck"]');
+      if (hp && hp.checked) return;
 
-        if (!val) {
-          msg = 'This field is required.';
-        } else if (field.dataset.pattern) {
-          if (!new RegExp(field.dataset.pattern).test(val)) {
-            msg = field.dataset.patternMsg || 'Invalid format.';
-          }
-        }
+      var phone = form.querySelector('input[type="tel"]');
+      if (phone) phone.value = normPhone(phone.value);
 
-        if (err) { err.textContent = msg; err.classList.toggle('show', !!msg); }
-        field.classList.toggle('is-error', !!msg);
-        if (msg) valid = false;
-      });
-
-      if (!valid) return;
+      var fail = form.querySelector('.form-fail');
+      if (fail) fail.hidden = true;
 
       // Let js/lead-alert.js send the WhatsApp alert right away (independent of the email service)
       document.dispatchEvent(new CustomEvent('fnb:lead', { detail: { form: form } }));
 
-      const submitBtn = form.querySelector('[type="submit"]');
-      const origLabel = submitBtn.dataset.label || submitBtn.textContent;
+      var submitBtn = form.querySelector('[type="submit"]');
+      var origLabel = submitBtn.dataset.label || submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
 
-      const data = new FormData(form);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-        .then(res => res.json())
-        .then(json => {
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
           // Web3Forms answers 200 with success:false (e.g. missing access key): treat as failure,
           // don't send the visitor to the thank-you page as if the enquiry went through
           if (!json || !json.success) throw new Error((json && json.message) || 'Form service rejected the submission');
+          if (timer) clearTimeout(timer);
           // Fire GA4 lead event before redirect
           if (typeof gtag === 'function') {
             gtag('event', 'form_submit', { event_category: 'lead', event_label: window.location.pathname });
           }
           // Also store the lead in the agent backend (fire-and-forget)
           postToBackend(form);
+          submitBtn.textContent = '✓ Sent! Taking you on…';
+          var ok = form.querySelector('.form-success-msg');
+          if (ok) ok.classList.add('show');
           // Redirect to thank-you page (Google Ads conversion fires there)
-          window.location.href = 'thank-you.html';
+          setTimeout(function () { window.location.href = 'thank-you.html'; }, 700);
         })
-        .catch(() => {
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          form.removeAttribute('aria-busy');
           submitBtn.disabled = false;
           submitBtn.textContent = origLabel;
-          alert('Something went wrong. Please call us at +91 8867121207.');
+          showFailure(form);
         });
-    });
-
-    /* Clear error on input */
-    form.querySelectorAll('[data-required]').forEach(field => {
-      field.addEventListener('input', () => {
-        field.classList.remove('is-error');
-        const err = form.querySelector('.field-err[data-err="' + field.name + '"]');
-        if (err) { err.textContent = ''; err.classList.remove('show'); }
-      });
     });
   });
 })();
