@@ -211,33 +211,7 @@
 
 /* === FORM VALIDATION & SUBMIT === */
 (function () {
-  /* Backend lead capture — every submission also lands in the agent
-     backend's database (flowersnballoons-agents on Railway), which runs
-     lead follow-up automatically. Web3Forms below stays as the email
-     fallback so no lead is ever lost even if the backend is down.
-     Set to '<railway-domain>/webhooks/web-form' after deploy. */
-  var BACKEND_FORM_URL = '';
   var PHONE = '918867121207';
-
-  function postToBackend(form) {
-    if (!BACKEND_FORM_URL) return;
-    var f = new FormData(form);
-    try {
-      fetch(BACKEND_FORM_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: f.get('name') || '',
-          phone: f.get('phone') || f.get('mobile') || '',
-          email: f.get('email') || '',
-          service: f.get('service') || '',
-          message: f.get('message') || '',
-          source: location.pathname.split('/').pop() || 'homepage',
-        }),
-        keepalive: true,
-      }).catch(function () {});
-    } catch (e) {}
-  }
 
   // Local date as YYYY-MM-DD (event dates can't be in the past)
   var d = new Date();
@@ -362,8 +336,6 @@
           if (timer) clearTimeout(timer);
           // Fire GA4 lead event before redirect
           window.fnbTrack('form_submit', { form_event_type: formEventType(form), form_name: form.getAttribute('aria-label') });
-          // Also store the lead in the agent backend (fire-and-forget)
-          postToBackend(form);
           submitBtn.textContent = '✓ Sent! Taking you on…';
           var ok = form.querySelector('.form-success-msg');
           if (ok) ok.classList.add('show');

@@ -16,12 +16,15 @@ Not yet merged to `main`. The branch also holds the area-page and photo work lis
 - **Docs**: `docs/MEASUREMENT.md`, `docs/PERFORMANCE.md`, `docs/TESTIMONIALS.md`, `docs/GOOGLE_BUSINESS_PROFILE.md`, `OWNER_TODO.md`.
 - **Scripts**: `scripts/site_check.py` (links, alt text, duplicate ids/titles/descriptions, sitemap, leftover owner placeholders), `scripts/check_seo_tags_unchanged.py`, `scripts/avif_variants.py`.
 
+### Removed
+- The AI agent backend (`flowersnballoons-agents/`: lead/quote, booking/payment, vendor and marketing agents) and the unused form hook in `js/main.js` that would have sent leads to it. Quote forms are unchanged: Web3Forms email plus the optional CallMeBot WhatsApp alert.
+
 ### Changed
 - **Homepage services**: first 8 shown, "Show All" button reveals the rest.
 - **Speed**: fonts self-hosted and preloaded (no Google Fonts request), hero image in AVIF with a phone-sized version, 61 AVIF image variants, 16 JPGs recompressed. Home page Lighthouse mobile performance 90 to 99, page weight 582 KB to 382 KB. See `docs/PERFORMANCE.md`.
 
 ### Fixed
-- `_config.yml` stops GitHub Pages from publishing `docs/`, `scripts/`, `flowersnballoons-agents/` and Markdown files on the website. They stay in the repository.
+- `_config.yml` stops GitHub Pages from publishing `docs/`, `scripts/` and Markdown files on the website. They stay in the repository.
 - **SEO**: `lp-babyshower.html` had a broken `twitter:description` tag that hid the page `<title>` from browsers and Google. The tag is closed properly; its text is unchanged.
 - **SEO**: removed unused `<meta name="keywords">` from 14 pages. Google ignores this tag.
 - **SEO**: `twitter:description` on the home and services pages now matches their meta description (they were placeholder stubs).

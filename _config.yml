@@ -4,7 +4,6 @@
 exclude:
   - docs/
   - scripts/
-  - flowersnballoons-agents/
   - CHANGELOG.md
   - OWNER_TODO.md
   - README.md
