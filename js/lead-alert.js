@@ -26,7 +26,7 @@
   var FIELDS = [
     ['name', 'Name'], ['phone', 'Phone'], ['email', 'Email'],
     ['event_type', 'Event'], ['event_date', 'Date'], ['budget', 'Budget'],
-    ['venue_type', 'Venue'], ['guests', 'Guests'], ['theme', 'Theme'],
+    ['venue_type', 'Venue'], ['guests', 'Guests'], ['services', 'Services'], ['theme', 'Theme'],
     ['message', 'Message']
   ];
 

@@ -209,6 +209,81 @@
 
 
 
+/* === SERVICES PICKER (quote forms) ===
+   Builds a "Choose services" dropdown of tap-to-select chips inside every
+   <div class="svc-pick" data-services="PREFIX">. Choices are joined into the
+   form's hidden name="services" field, so the form still sends one value. */
+(function () {
+  var SERVICES = ['Decorations', 'Photography', 'Videography', 'Canvera Albums', 'Catering', 'Music System',
+    'Balloon Crafting', 'Tattoo Artist', 'Caricature', 'Bouncing Castle', 'Popcorn Machine', 'Cotton Candy',
+    'Chocolate Fountain', 'Photo Booth', 'Return Gifts', 'Pottery Class', 'Balloon Shooting', 'Cartoon Mascot',
+    'Ball Pool', 'Sweet Corn'];
+
+  function sync(box) {
+    var picked = [];
+    box.querySelectorAll('.svc-chip input').forEach(function (c) {
+      c.parentNode.classList.toggle('is-on', c.checked);
+      if (c.checked) picked.push(c.value);
+    });
+    box.querySelector('input[name="services"]').value = picked.join(', ');
+    var sum = box.querySelector('.svc-dd-text');
+    sum.textContent = !picked.length ? 'Choose services' :
+      picked.length <= 2 ? picked.join(', ') : picked.slice(0, 2).join(', ') + ' +' + (picked.length - 2) + ' more';
+    sum.classList.toggle('is-empty', !picked.length);
+  }
+
+  document.querySelectorAll('.svc-pick[data-services]').forEach(function (box) {
+    var p = box.getAttribute('data-services');
+    var pre = (box.getAttribute('data-preselect') || '').split(',');
+    var hidden = box.querySelector('input[name="services"]');
+    var label = document.createElement('span');
+    label.className = 'svc-pick-label';
+    label.id = p + '-svc-label';
+    label.innerHTML = 'Services Needed <span class="svc-opt">(choose any)</span>';
+    var dd = document.createElement('details');
+    dd.className = 'svc-dd';
+    var sum = document.createElement('summary');
+    sum.className = 'input';
+    sum.setAttribute('aria-describedby', label.id);
+    sum.innerHTML = '<span class="svc-dd-text"></span>';
+    var panel = document.createElement('fieldset');
+    panel.className = 'svc-dd-panel';
+    panel.innerHTML = '<legend class="sr-only">Services needed</legend>';
+    SERVICES.forEach(function (s) {
+      var l = document.createElement('label');
+      l.className = 'svc-chip';
+      var c = document.createElement('input');
+      c.type = 'checkbox';
+      c.value = s;
+      c.checked = pre.indexOf(s) !== -1;
+      l.appendChild(c);
+      l.appendChild(document.createTextNode(s));
+      panel.appendChild(l);
+    });
+    var done = document.createElement('button');
+    done.type = 'button';
+    done.className = 'svc-dd-done';
+    done.textContent = 'Done';
+    done.addEventListener('click', function () { dd.open = false; sum.focus(); });
+    panel.appendChild(done);
+    dd.appendChild(sum);
+    dd.appendChild(panel);
+    box.insertBefore(label, hidden);
+    box.insertBefore(dd, hidden);
+    panel.addEventListener('change', function () { sync(box); });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.open) { dd.open = false; sum.focus(); }
+    });
+    sync(box);
+  });
+
+  // Back/forward cache restores ticked boxes: rebuild the hidden value from them
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('.svc-pick[data-services]').forEach(function (b) { if (b.querySelector('.svc-dd-text')) sync(b); });
+  });
+})();
+
+
 /* === FORM VALIDATION & SUBMIT === */
 (function () {
   var PHONE = '918867121207';
@@ -263,7 +338,7 @@
     }
     var f = new FormData(form);
     var lines = ['Hi, I tried to send an enquiry on your website but it did not go through.'];
-    [['Name', 'name'], ['Phone', 'phone'], ['Event', 'event_type'], ['Date', 'event_date'], ['Budget', 'budget'], ['Details', 'message']].forEach(function (p) {
+    [['Name', 'name'], ['Phone', 'phone'], ['Event', 'event_type'], ['Date', 'event_date'], ['Budget', 'budget'], ['Guests', 'guests'], ['Services', 'services'], ['Details', 'message']].forEach(function (p) {
       var v = (f.get(p[1]) || '').toString().trim();
       if (v) lines.push(p[0] + ': ' + v);
     });

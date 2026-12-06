@@ -90,7 +90,7 @@
   }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=77cce383">
-  <link rel="stylesheet" href="css/glass.css?v=c478b443">
+  <link rel="stylesheet" href="css/glass.css?v=4d9eb115">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -174,10 +174,23 @@
                 </select>
                 <span class="field-err" data-err="event_type" role="alert"></span>
               </div>
+              <div class="form-group svc-pick" data-services="lp" data-preselect="Decorations"><input type="hidden" name="services" value=""></div>
               <div class="form-group">
                 <label for="lp-date">Homecoming Date <span class="req">*</span></label>
                 <input class="input" type="date" id="lp-date" name="event_date" data-required data-err="event_date">
                 <span class="field-err" data-err="event_date" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="lp-guests">Number of Guests</label>
+                <select class="input" id="lp-guests" name="guests">
+                  <option value="">Approx. Guest Count</option>
+                  <option>Under 25</option>
+                  <option>25 – 50</option>
+                  <option>50 – 100</option>
+                  <option>100 – 250</option>
+                  <option>250 – 500</option>
+                  <option>500+</option>
+                </select>
               </div>
               <div class="form-group">
                 <label for="lp-budget">Budget Range</label>
@@ -370,6 +383,7 @@
               </select>
               <span class="field-err" data-err="event_type" role="alert"></span>
             </div>
+            <div class="form-group svc-pick" data-services="b" data-preselect="Decorations"><input type="hidden" name="services" value=""></div>
             <div class="form-row">
               <div class="form-group">
                 <label for="b-date">Homecoming Date <span class="req">*</span></label>
@@ -386,6 +400,18 @@
                   <option>₹20,000+</option>
                 </select>
               </div>
+            </div>
+            <div class="form-group">
+              <label for="b-guests">Number of Guests</label>
+              <select class="input" id="b-guests" name="guests">
+                <option value="">Approx. Guest Count</option>
+                <option>Under 25</option>
+                <option>25 – 50</option>
+                <option>50 – 100</option>
+                <option>100 – 250</option>
+                <option>250 – 500</option>
+                <option>500+</option>
+              </select>
             </div>
             <button type="submit" class="btn btn-primary btn-block btn-lg" data-label="🍼 Get My Baby Welcome Decoration Quote">
               🍼 Get My Baby Welcome Decoration Quote
@@ -444,8 +470,8 @@
     <a href="#lp-form" class="cta-bar-quote"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg><span>Get Quote</span></a>
   </nav>
 
-  <script src="js/lead-alert.js?v=7d9627a8" defer></script>
-  <script src="js/main.min.js?v=8d507b0e" defer></script>
+  <script src="js/lead-alert.js?v=92ea631a" defer></script>
+  <script src="js/main.min.js?v=40da9f09" defer></script>
   <script src="js/exit-popup.min.js?v=c169c1f5" defer></script>
   <script src="js/theme.js?v=57652fae" defer></script>
 </body>
