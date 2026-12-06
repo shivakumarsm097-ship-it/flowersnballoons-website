@@ -415,3 +415,23 @@ body > footer a{color:var(--magenta)!important;}
 }
 .usp-card .occasion-photo img,.usp-card .occasion-photo picture{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
 .usp-card:hover .occasion-photo img{transform:scale(1.04);}
+
+/* ── Mobile contact bar: Call · WhatsApp · Get Quote (under 768px only) ── */
+.cta-bar{display:none;}
+#quote,#lp-form{scroll-margin-top:84px;}
+@media (max-width:767px){
+  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:990;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:6px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(43,21,48,.1);box-shadow:0 -6px 20px rgba(43,21,48,.12);}
+  .cta-bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;border-radius:12px;
+    font:600 .9rem/1.1 var(--font);text-decoration:none;white-space:nowrap;}
+  .cta-bar svg{width:18px;height:18px;flex-shrink:0;}
+  .cta-bar-call{background:linear-gradient(135deg,#d81b60 0%,#ad1457 100%);color:#fff!important;}
+  .cta-bar-wa{background:#1b7f45;color:#fff!important;}
+  .cta-bar-quote{background:linear-gradient(135deg,var(--marigold-hi),var(--marigold));color:var(--plum)!important;}
+  .cta-bar a:focus-visible{outline:3px solid var(--plum);outline-offset:2px;}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  .wa-float{display:none!important;}
+  .mobile-nav.open ~ .cta-bar{display:none;}
+}
+@media print{.cta-bar{display:none!important;}}
