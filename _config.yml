@@ -1,0 +1,11 @@
+# GitHub Pages (Jekyll) build settings.
+# The site is plain HTML; Jekyll only copies files. These paths are kept in the
+# repository for the owner and tools but must not be published on the website.
+exclude:
+  - docs/
+  - scripts/
+  - flowersnballoons-agents/
+  - CHANGELOG.md
+  - OWNER_TODO.md
+  - README.md
+  - "*.md"
