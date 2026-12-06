@@ -22,7 +22,7 @@ If any of these change, change them on the profile, on the website (JSON-LD and 
 
 ## 2. Categories
 
-- Primary: **Event planner** (the site's JSON-LD type is EventPlanner) or **Balloon store** / **Party planner**. Pick the one that best fits most of your bookings.
+- Primary: **Event planner** or **Balloon store** / **Party planner**. Pick the one that best fits most of your bookings.
 - Secondary, only those you really offer: Wedding planner, Party planner, Balloon artist, Event management company, Florist, Photographer.
 
 ## 3. Service areas

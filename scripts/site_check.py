@@ -20,7 +20,7 @@ from urllib.parse import urlparse, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "flowersnballoons.com"
-PUBLISHED = ("*.html", "css/*.css", "js/*.js", "sitemap.xml", "robots.txt")
+PUBLISHED = ("*.html", "css/*.css", "js/*.js", "sitemap.xml", "robots.txt", "*.md", "docs/*.md")
 NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
 
 errors, warnings = [], []

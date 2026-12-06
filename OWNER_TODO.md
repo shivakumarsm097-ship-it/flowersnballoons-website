@@ -4,9 +4,9 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 
 **Security rule:** never paste an API key, password or service-account key into a chat, an issue, a commit or any file in this repository, except the one CallMeBot key described in section 3, which must sit in a public file to work.
 
-## 1. Merge the December 2026 work (do first)
+## 1. Merge the branch (do first)
 
-- [ ] Review the live preview of branch `claude/adoring-volta-nasc4b` on phone and desktop. `CHANGELOG.md` lists what changed.
+- [ ] Review the live preview of branch `claude/adoring-volta-nasc4b` on phone and desktop. It holds everything since the "Go live" release, including 10 new area pages, the real photos and the December redesign work. `CHANGELOG.md` lists what changed.
 - [ ] Before merging, run both checks. Both must print OK / 0 errors:
   ```bash
   python3 scripts/check_seo_tags_unchanged.py --base origin/main
@@ -26,7 +26,8 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 
 ## 3. Lead alerts on WhatsApp (optional)
 
-- [ ] Get a CallMeBot API key (instructions at the top of `js/lead-alert.js`) and paste it into `CALLMEBOT_APIKEY` in that file yourself.
+- [ ] Get a CallMeBot API key (instructions at the top of `js/lead-alert.js`). Then add it yourself on GitHub: open `js/lead-alert.js`, click the pencil icon, paste the key into `CALLMEBOT_APIKEY` and commit. Do not send the key to anyone, Claude included.
+  - This site has no server, so the browser must be able to read the key. A GitHub secret cannot hold it.
   - The key is visible to anyone who reads the site's code. The worst anyone can do with it is send messages to your own WhatsApp. If that happens, get a new key.
   - Until a key is set, nothing is sent and forms work as normal.
 
