@@ -385,3 +385,90 @@
     });
   });
 })();
+
+/* === GALLERY LIGHTBOX ===
+   Tap or press Enter on a gallery photo to view it full size, with its
+   description as the caption. Arrow keys / swipe move between photos,
+   Esc or the backdrop closes. Uses the native <dialog>, so focus stays
+   inside while open and returns to the photo afterwards. */
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.lp-gallery-photo'));
+  if (!tiles.length || typeof HTMLDialogElement !== 'function') return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lb';
+  dlg.setAttribute('aria-label', 'Photo viewer');
+  dlg.innerHTML = '<figure class="lb-fig"><div class="lb-pic"></div><figcaption class="lb-cap"></figcaption></figure>' +
+    '<p class="lb-count" aria-live="polite"></p>' +
+    '<button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">&times;</button>' +
+    '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>' +
+    '<button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>';
+  document.body.appendChild(dlg);
+  var pic = dlg.querySelector('.lb-pic'), cap = dlg.querySelector('.lb-cap'), count = dlg.querySelector('.lb-count');
+  var set = [], idx = 0, opener = null;
+
+  function show(i) {
+    idx = (i + set.length) % set.length;
+    var src = set[idx].querySelector('picture') || set[idx].querySelector('img');
+    var clone = src.cloneNode(true);
+    // Let the browser pick the largest file (AVIF/WebP/JPG) for the full-screen view
+    Array.prototype.forEach.call(clone.querySelectorAll('source'), function (s) { s.sizes = '100vw'; });
+    var img = clone.tagName === 'IMG' ? clone : clone.querySelector('img');
+    img.removeAttribute('loading');
+    img.removeAttribute('width');
+    img.removeAttribute('height');
+    pic.innerHTML = '';
+    pic.appendChild(clone);
+    cap.textContent = img.alt || '';
+    count.textContent = 'Photo ' + (idx + 1) + ' of ' + set.length;
+    var file = (img.getAttribute('src') || '').split('/').pop().split('?')[0].replace(/\.\w+$/, '');
+    if (window.fnbTrack) window.fnbTrack('gallery_open', { image: file, gallery: set.gallery });
+  }
+
+  function open(tile) {
+    var grid = tile.closest('.lp-gallery-grid') || document;
+    set = Array.prototype.slice.call(grid.querySelectorAll('.lp-gallery-photo'));
+    var sec = tile.closest('section');
+    var h = sec && sec.querySelector('h2');
+    set.gallery = h ? h.textContent.trim() : 'gallery';
+    opener = tile;
+    show(set.indexOf(tile));
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    dlg.querySelector('.lb-close').focus();
+  }
+
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    pic.innerHTML = '';
+    if (opener) opener.focus();
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  dlg.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  // Click on the dark area around the photo closes the viewer
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-fig')) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;
+  dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  tiles.forEach(function (tile) {
+    var img = tile.querySelector('img');
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    tile.setAttribute('aria-label', 'View larger photo: ' + (img && img.alt ? img.alt : 'decoration photo'));
+    tile.addEventListener('click', function () { open(tile); });
+    tile.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(tile); }
+    });
+  });
+})();
