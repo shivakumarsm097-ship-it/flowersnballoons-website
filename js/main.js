@@ -41,19 +41,54 @@
     });
   }
 
-  // Track phone call clicks
-  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      gtag('event', 'phone_call_click', { event_category: 'lead', event_label: window.location.pathname });
-    });
-  });
+  // Call / WhatsApp / form events: see LEAD EVENT TRACKING below
+})();
 
-  // Track WhatsApp clicks
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      gtag('event', 'whatsapp_click', { event_category: 'lead', event_label: window.location.pathname });
-    });
-  });
+/* === LEAD EVENT TRACKING (GA4) ===
+   One helper, window.fnbTrack(name, params), adds the same context to
+   every lead event: page_path, page_type, occasion. Clicks are caught
+   with one delegated listener, so links added later (sticky bar, the
+   form-failure panel, the exit popup) are tracked too.
+   Events: phone_call_click, whatsapp_click (+ link_location),
+   form_submit, form_submit_failed, gallery_open.
+   Full list and setup notes: docs/MEASUREMENT.md */
+(function () {
+  var OCCASIONS = {
+    'lp-birthday': 'birthday', 'lp-wedding': 'wedding', 'lp-engagement': 'engagement',
+    'lp-haldi': 'haldi', 'lp-babyshower': 'baby shower', 'lp-babywelcome': 'baby welcome',
+    'lp-namingceremony': 'naming ceremony', 'lp-housewarming': 'housewarming',
+    'lp-corporate': 'corporate', 'lp-community': 'community'
+  };
+  var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  var pageType = page === 'index' ? 'home'
+    : OCCASIONS[page] ? 'occasion'
+    : page.indexOf('balloon-decoration-') === 0 ? 'area' : 'other';
+  var occasion = OCCASIONS[page] || (pageType === 'area' ? 'area: ' + page.slice(19).replace(/-/g, ' ') : 'general');
+
+  window.fnbTrack = function (name, params) {
+    var p = { page_path: location.pathname, page_type: pageType, occasion: occasion,
+              event_category: 'lead', event_label: location.pathname };
+    for (var k in params || {}) if (params[k] !== undefined && params[k] !== '') p[k] = params[k];
+    if (typeof window.gtag === 'function') window.gtag('event', name, p);
+  };
+
+  // Where on the page a link sits, for the link_location parameter
+  var PLACES = [['.cta-bar', 'sticky_bar'], ['.wa-float', 'float_button'], ['.form-fail', 'form_failure'],
+    ['.mobile-nav', 'mobile_menu'], ['.header, .lp-header', 'header'], ['.hero, .lp-hero', 'hero'],
+    ['footer', 'footer'], ['form, .info-card, .form-card, #quote, #lp-form', 'contact_section']];
+  function place(a) {
+    for (var i = 0; i < PLACES.length; i++) if (a.closest(PLACES[i][0])) return PLACES[i][1];
+    var popup = a.closest('[class*="popup"], [id*="popup"]');
+    return popup ? 'exit_popup' : 'page_body';
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) window.fnbTrack('phone_call_click', { link_location: place(a) });
+    else if (href.indexOf('wa.me/') !== -1) window.fnbTrack('whatsapp_click', { link_location: place(a) });
+  }, true);
 })();
 
 /* === HEADER SCROLL SHADOW === */
@@ -216,6 +251,11 @@
     return n;
   }
 
+  function formEventType(form) {
+    var s = form.querySelector('[name="event_type"]');
+    return s ? s.value : '';
+  }
+
   function errFor(form, field) {
     return form.querySelector('.field-err[data-err="' + field.name + '"]');
   }
@@ -314,12 +354,14 @@
         .then(function (json) {
           // Web3Forms answers 200 with success:false (e.g. missing access key): treat as failure,
           // don't send the visitor to the thank-you page as if the enquiry went through
-          if (!json || !json.success) throw new Error((json && json.message) || 'Form service rejected the submission');
+          if (!json || !json.success) {
+            var rej = new Error((json && json.message) || 'Form service rejected the submission');
+            rej.name = 'Rejected';
+            throw rej;
+          }
           if (timer) clearTimeout(timer);
           // Fire GA4 lead event before redirect
-          if (typeof gtag === 'function') {
-            gtag('event', 'form_submit', { event_category: 'lead', event_label: window.location.pathname });
-          }
+          window.fnbTrack('form_submit', { form_event_type: formEventType(form), form_name: form.getAttribute('aria-label') });
           // Also store the lead in the agent backend (fire-and-forget)
           postToBackend(form);
           submitBtn.textContent = '✓ Sent! Taking you on…';
@@ -328,8 +370,13 @@
           // Redirect to thank-you page (Google Ads conversion fires there)
           setTimeout(function () { window.location.href = 'thank-you.html'; }, 700);
         })
-        .catch(function () {
+        .catch(function (err) {
           if (timer) clearTimeout(timer);
+          window.fnbTrack('form_submit_failed', {
+            form_event_type: formEventType(form), form_name: form.getAttribute('aria-label'),
+            error_type: !err ? 'network' : err.name === 'AbortError' ? 'timeout' : err.name === 'Rejected' ? 'rejected' : 'network',
+            error_message: String((err && err.message) || '').slice(0, 100)
+          });
           form.removeAttribute('aria-busy');
           submitBtn.disabled = false;
           submitBtn.textContent = origLabel;
