@@ -8,7 +8,10 @@ block, and the <h1>. Body copy is free to change; these are not.
 Owner-approved exceptions (Dec 2026 "safe fixes"):
 - removing <meta name="keywords"> is allowed (search engines ignore it);
 - twitter:description may change only to become an exact copy of the
-  page's own meta description.
+  page's own meta description;
+- a meta tag left unterminated as content="...</meta> may be repaired to
+  content="..."> with the same text (lp-babyshower.html had this bug, which
+  hid its <title> inside the attribute).
 
 Usage:  python3 scripts/check_seo_tags_unchanged.py [--base origin/main]
 """
@@ -29,7 +32,11 @@ PATTERNS = {
 }
 
 
+UNTERMINATED = re.compile(r'(content="[^"<>]*)</meta>')
+
+
 def tags(t):
+    t = UNTERMINATED.sub(r'\1">', t)
     out = {}
     for k, p in PATTERNS.items():
         found = re.findall(p, t, re.S | re.I)
