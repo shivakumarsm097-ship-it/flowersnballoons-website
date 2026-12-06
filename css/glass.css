@@ -435,3 +435,7 @@ body > footer a{color:var(--magenta)!important;}
   .mobile-nav.open ~ .cta-bar{display:none;}
 }
 @media print{.cta-bar{display:none!important;}}
+
+/* Homepage services list: first 8 shown, rest behind "Show All 22 Services" */
+.services-all-list.is-collapsed .svc-tag:nth-child(n+9){display:none;}
+@media (max-width:480px){.services-all-list{grid-template-columns:1fr 1fr;gap:10px;}.services-all-list .svc-tag{padding-left:8px;padding-right:8px;font-size:.85rem;}}

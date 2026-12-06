@@ -115,9 +115,13 @@
   const list = document.querySelector('.services-all-list');
   if (!btn || !list) return;
 
+  // First 8 services stay visible; the rest open with the button
+  list.classList.add('is-collapsed');
+  btn.hidden = false;
   btn.addEventListener('click', () => {
-    const hidden = list.classList.toggle('hidden');
-    btn.textContent = hidden ? '▼ Show All 22 Services' : '▲ Hide Services List';
+    const collapsed = list.classList.toggle('is-collapsed');
+    btn.setAttribute('aria-expanded', String(!collapsed));
+    btn.textContent = collapsed ? '▼ Show All 22 Services' : '▲ Hide Services List';
   });
 })();
 
