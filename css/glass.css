@@ -527,3 +527,21 @@ a[href^="tel:"]:not(p a):not(.btn):not(.cta-bar a){display:inline-flex;align-ite
 .social-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
 a.svc-tag{min-height:44px;}
 footer p a:not(.btn){text-decoration:underline;text-underline-offset:2px;}
+
+/* Services picker in quote forms (built by js/main.js) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.svc-pick-label{display:block;font-size:.825rem;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.svc-opt{font-weight:400;color:var(--text-light);}
+.svc-dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;}
+.svc-dd>summary::-webkit-details-marker{display:none;}
+.svc-dd>summary::after{content:"";flex:none;width:10px;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M5 6 0 0h10z' fill='%23888'/%3E%3C/svg%3E") no-repeat center;transition:transform .2s;}
+.svc-dd[open]>summary::after{transform:rotate(180deg);}
+.svc-dd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.svc-dd-text.is-empty{color:#888;}
+.svc-dd-panel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:#fff;min-width:0;}
+.svc-chip{position:relative;display:inline-flex!important;align-items:center;min-height:44px;margin:0!important;padding:0 14px;border:1.5px solid var(--border);border-radius:999px;background:#fff;color:var(--ink)!important;font-size:.85rem!important;font-weight:500!important;cursor:pointer;user-select:none;transition:background .15s,border-color .15s;}
+.svc-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;}
+.svc-chip.is-on{background:var(--magenta);border-color:var(--magenta);color:#fff!important;}
+.svc-chip.is-on::before{content:"✓";margin-right:6px;font-weight:700;}
+.svc-chip:has(input:focus-visible){outline:3px solid var(--magenta);outline-offset:2px;}
+.svc-dd-done{flex-basis:100%;min-height:44px;margin-top:4px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;}

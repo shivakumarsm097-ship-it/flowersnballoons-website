@@ -4,25 +4,28 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 
 **Security rule:** never paste an API key, password or service-account key into a chat, an issue, a commit or any file in this repository, except the one CallMeBot key described in section 3, which must sit in a public file to work.
 
-## 1. Merge the branch (do first)
+## 1. Before merging any future branch
 
-- [ ] Review the live preview of branch `claude/adoring-volta-nasc4b` on phone and desktop. It holds everything since the "Go live" release, including 10 new area pages, the real photos and the December redesign work. `CHANGELOG.md` lists what changed.
-- [ ] Before merging, run both checks. Both must print OK / 0 errors:
+- [x] The December 2026 redesign was merged on 6 December 2026 (#2).
+- [ ] Before merging any later branch, run both checks. Both must print OK / 0 errors:
   ```bash
   python3 scripts/check_seo_tags_unchanged.py --base origin/main
   ```
   ```bash
   python3 scripts/site_check.py
   ```
-- [ ] Merge the branch into `main` on GitHub. GitHub Pages publishes within a few minutes.
-- [ ] Open https://flowersnballoons.com/ on your phone and check the bottom bar, a quote form and a gallery photo.
 
-## 2. Straight after the merge
+## 2. Straight after the December merge
 
 - [ ] **Send a test enquiry** from the contact page. Check that the email arrives and that the thank-you page opens.
 - [ ] **Search Console** > Sitemaps: resubmit `https://flowersnballoons.com/sitemap.xml`.
 - [ ] **Search Console** > URL inspection: request indexing for `https://flowersnballoons.com/lp-babyshower`. Its title was hidden by a broken tag until now.
 - [ ] **GA4**: create the custom dimensions and mark the key events listed in `docs/MEASUREMENT.md` ("One-time setup in GA4"). Then confirm events in DebugView.
+
+## 2b. Leads dashboard
+
+- [ ] Do the one-time setup in `docs/LEADS_DASHBOARD.md`: paste the Apps Script into the "Flowers N Balloons – Website Leads" Sheet, deploy it as a web app, and get its URL into `js/main.js`.
+- [ ] Share the Sheet and the dashboard only with staff who follow up on leads. Each viewer needs access to the Sheet to see numbers.
 
 ## 3. Lead alerts on WhatsApp (optional)
 
