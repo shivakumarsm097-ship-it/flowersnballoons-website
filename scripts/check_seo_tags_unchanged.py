@@ -5,6 +5,14 @@ Checked per HTML page that exists in the base ref: <title>, meta description,
 keywords and robots, canonical, Open Graph and Twitter tags, every JSON-LD
 block, and the <h1>. Body copy is free to change; these are not.
 
+Owner-approved exceptions (Dec 2026 "safe fixes"):
+- removing <meta name="keywords"> is allowed (search engines ignore it);
+- twitter:description may change only to become an exact copy of the
+  page's own meta description;
+- a meta tag left unterminated as content="...</meta> may be repaired to
+  content="..."> with the same text (lp-babyshower.html had this bug, which
+  hid its <title> inside the attribute).
+
 Usage:  python3 scripts/check_seo_tags_unchanged.py [--base origin/main]
 """
 import argparse
@@ -24,7 +32,11 @@ PATTERNS = {
 }
 
 
+UNTERMINATED = re.compile(r'(content="[^"<>]*)</meta>')
+
+
 def tags(t):
+    t = UNTERMINATED.sub(r'\1">', t)
     out = {}
     for k, p in PATTERNS.items():
         found = re.findall(p, t, re.S | re.I)
@@ -32,6 +44,21 @@ def tags(t):
             found = [json.dumps(json.loads(b), sort_keys=True) for b in found]
         out[k] = [re.sub(r"\s+", " ", x).strip() for x in found]
     return out
+
+
+KEYWORDS = re.compile(r'<meta\s+name="keywords"', re.I)
+TW_DESC = re.compile(r'<meta\s+name="twitter:description"\s+content="([^"]*)"', re.I)
+DESC = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"', re.I)
+
+
+def allow_approved(before, after):
+    """Apply the owner-approved exceptions listed in the module docstring."""
+    if not any(KEYWORDS.match(m) for m in after["meta"]):
+        before["meta"] = [m for m in before["meta"] if not KEYWORDS.match(m)]
+    desc = next((DESC.match(m).group(1) for m in after["meta"] if DESC.match(m)), None)
+    tw = [i for i, m in enumerate(after["meta"]) if TW_DESC.match(m)]
+    if desc is not None and len(tw) == 1 and TW_DESC.match(after["meta"][tw[0]]).group(1) == desc:
+        before["meta"] = [after["meta"][tw[0]] if TW_DESC.match(m) else m for m in before["meta"]]
 
 
 def main():
@@ -46,6 +73,7 @@ def main():
             continue
         old = subprocess.run(["git", "show", f"{a.base}:{f}"], cwd=ROOT, capture_output=True, text=True).stdout
         before, after = tags(old), tags((ROOT / f).read_text(encoding="utf-8"))
+        allow_approved(before, after)
         for k in PATTERNS:
             if before[k] != after[k]:
                 bad.append(f"{f}: {k} changed")

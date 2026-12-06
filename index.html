@@ -10,7 +10,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Flowers N Balloons — event planners in Bangalore. Birthday, wedding and baby shower decorations. Call +91 8867121207 for a free quote.">
-  <meta name="keywords" content="event planners bangalore, birthday decoration bangalore, balloon decoration bangalore, flower decoration bangalore, baby shower decoration bangalore, wedding decoration bangalore, naming ceremony decoration, house warming decoration bangalore">
   <meta name="author" content="Flowers N Balloons">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://flowersnballoons.com/">
@@ -27,20 +26,19 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Flowers N Balloons | Event Planners Bangalore">
-  <meta name="twitter:description" content="Best event planners in Bangalore. Decorations.">
+  <meta name="twitter:description" content="Flowers N Balloons — event planners in Bangalore. Birthday, wedding and baby shower decorations. Call +91 8867121207 for a free quote.">
   <meta name="twitter:image" content="https://flowersnballoons.com/images/og-image.jpg">
 
   <title>Flowers N Balloons | Event Planners Bangalore</title>
 
   <!-- Resource Hints -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="//fonts.googleapis.com">
-
-  <!-- Non-blocking Google Fonts -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'" data-font>
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+  <!-- Self-hosted fonts (Inter, Space Grotesk; latin subset, variable weight). No Google Fonts request. -->
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+    @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  </style>
 
   <!-- Critical CSS inline -->
   <style>
@@ -69,11 +67,10 @@
   </style>
 
   <!-- Full stylesheet (non-blocking) -->
+  <link rel="preload" as="image" href="images/hero-bg-800.avif" type="image/avif" media="(max-width:700px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero-bg.avif" type="image/avif" media="(min-width:701px)" fetchpriority="high">
   <link rel="preload" href="css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="css/style.min.css"></noscript>
-
-  <!-- Preload hero background (LCP image) -->
-  <link rel="preload" as="image" href="images/hero-bg.webp?v=1c4ff491" type="image/webp" fetchpriority="high">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -115,12 +112,13 @@
   }
   </script>
   <link rel="stylesheet" href="css/theme.css?v=77cce383">
-  <link rel="stylesheet" href="css/glass.css?v=ff5bdbae">
+  <link rel="stylesheet" href="css/glass.css?v=c478b443">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Promo Bar -->
-  <div class="promo-bar" role="banner">
+  <div class="promo-bar" role="region" aria-label="Offer">
     🎉 Decoration for Every Occasion — <a href="/contact">Book Now &rarr;</a>
   </div>
 
@@ -160,11 +158,11 @@
     <a href="/contact">Contact</a>
     <div class="mobile-nav-cta">
       <a href="tel:+918867121207" class="btn btn-primary">📞 Call +91 8867121207</a>
-      <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore" class="btn btn-secondary" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+      <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore+%28from+your+home+page%29" class="btn btn-secondary" target="_blank" rel="noopener">💬 WhatsApp Us</a>
     </div>
   </nav>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ===== HERO ===== -->
     <section class="hero" aria-label="Hero section">
       <div class="hero-dots" aria-hidden="true"></div>
@@ -215,37 +213,37 @@
         <p class="section-sub">Tap your occasion for themes, pricing, and a same-day quote</p>
         <div class="usp-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
           <div class="usp-card reveal">
-            <div class="usp-icon" aria-hidden="true">🎂</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-birthday.avif" type="image/avif"><source srcset="images/occasion-birthday.webp" type="image/webp"><img src="images/occasion-birthday.jpg" alt="Hot-air-balloon themed first birthday decoration with balloon arch and giant ONE letters" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Birthday</h3>
             <p>balloon arches, themes &amp; photo booths.</p>
             <a href="/lp-birthday" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal reveal-delay-1">
-            <div class="usp-icon" aria-hidden="true">💍</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-wedding.avif?v=2 563w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-wedding.webp?v=2 563w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-wedding.jpg?v=2" alt="Wedding reception stage decoration with blush drapes, floral pillars and arch, pastel sofa and a fresh-flower stage front" loading="lazy" decoding="async" width="563" height="422"></picture></div>
             <h3>Wedding</h3>
             <p>stage, mandap &amp; fresh-flower styling.</p>
             <a href="/lp-wedding" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal reveal-delay-2">
-            <div class="usp-icon" aria-hidden="true">🍼</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-babyshower.avif?v=4 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-babyshower.webp?v=4 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-babyshower.jpg?v=4" alt="Baby shower stage with orange-and-yellow marigold canopy, marigold panel backdrop and a silver carved sofa" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Baby Shower</h3>
             <p>soft themes, props &amp; welcome boards.</p>
             <a href="/lp-babyshower" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal reveal-delay-3">
-            <div class="usp-icon" aria-hidden="true">🏡</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-housewarming.avif 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-housewarming.webp 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-housewarming.jpg" alt="Griha Pravesh entrance pandal with banana-leaf weave, sugarcane pillars and red-white flower garlands" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Housewarming</h3>
             <p>Griha Pravesh décor, torans &amp; rangoli.</p>
             <a href="/lp-housewarming" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal">
-            <div class="usp-icon" aria-hidden="true">💎</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-engagement.avif?v=3 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-engagement.webp?v=3 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-engagement.jpg?v=3" alt="Engagement stage decoration with a pink rose floral arch, tufted blush sofa and candle-light backdrop" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Engagement</h3>
             <p>stage backdrop &amp; ring ceremony décor.</p>
             <a href="/lp-engagement" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal reveal-delay-1">
-            <div class="usp-icon" aria-hidden="true">👶</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-namingceremony.avif 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-namingceremony.webp 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-namingceremony.jpg" alt="Naming ceremony stage with a pink-rose floral arch, flower-decked swing cradle, fairy-light drapes and floral pillars" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Naming Ceremony</h3>
             <p>cradle décor &amp; welcome backdrops.</p>
             <a href="/lp-namingceremony" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
@@ -257,7 +255,7 @@
             <a href="/lp-corporate" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
           </div>
           <div class="usp-card reveal reveal-delay-3">
-            <div class="usp-icon" aria-hidden="true">🌼</div>
+            <div class="occasion-photo"><picture><source srcset="images/occasion-haldi.avif?v=2 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/occasion-haldi.webp?v=2 600w" sizes="(min-width:1024px) 230px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/occasion-haldi.jpg?v=2" alt="Outdoor haldi decoration with hanging marigold strings, golden lotus seats and a petal rangoli with brass urlis" loading="lazy" decoding="async" width="600" height="450"></picture></div>
             <h3>Haldi Ceremony</h3>
             <p>marigold backdrops &amp; floral swings.</p>
             <a href="/lp-haldi" class="btn btn-primary btn-sm" style="margin-top:12px;">Explore</a>
@@ -355,36 +353,33 @@
         <p class="section-sub">From flower &amp; balloon decoration to photography and catering — we handle it all under one roof</p>
         <div class="services-grid">
           <article class="service-card reveal">
-            <div class="service-card-img"><picture><source srcset="images/event-decoration-1-600.webp 600w, images/event-decoration-1.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-1.jpg" alt="Flower and balloon decoration by Flowers N Balloons Bangalore" loading="lazy" width="400" height="300"></picture></div>
+            <div class="service-card-img"><picture><source srcset="images/event-decoration-1-600.avif 600w, images/event-decoration-1.avif 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/event-decoration-1-600.webp 600w, images/event-decoration-1.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-1.jpg" alt="Flower and balloon decoration by Flowers N Balloons Bangalore" loading="lazy" width="400" height="300"></picture></div>
             <h3>Flower &amp; Balloon Decorations</h3>
             <p>Stunning flower arrangements and creative balloon decoration for birthdays, weddings, baby showers, engagements, naming ceremonies, and house warmings in Bangalore. We bring your theme to life with beautiful balloon decoration bangalore families love.</p>
             <a href="/services#decorations" class="btn btn-primary btn-sm">Enquire Now</a>
           </article>
           <article class="service-card reveal reveal-delay-1">
-            <div class="service-card-img"><picture><source srcset="images/event-decoration-2-600.webp 600w, images/event-decoration-2.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-2.jpg" alt="Event photography by Flowers N Balloons Bangalore" loading="lazy" width="400" height="300"></picture></div>
+            <div class="service-card-img"><picture><source srcset="images/event-decoration-2-600.avif 600w, images/event-decoration-2.avif 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/event-decoration-2-600.webp 600w, images/event-decoration-2.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-2.jpg" alt="Event photography by Flowers N Balloons Bangalore" loading="lazy" width="400" height="300"></picture></div>
             <h3>Photo &amp; Video Coverage</h3>
             <p>Professional DSLR photography and HD videography by experienced photographers. Canon 5D cameras, candid moments, cinematic reels, and premium Canvera albums to treasure every memory.</p>
             <a href="/services#photography" class="btn btn-primary btn-sm">Enquire Now</a>
           </article>
           <article class="service-card reveal reveal-delay-2">
-            <div class="service-card-img"><picture><source srcset="images/event-decoration-3-600.webp 600w, images/event-decoration-3.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-3.jpg" alt="Catering services for events in Bangalore" loading="lazy" width="400" height="300"></picture></div>
+            <div class="service-card-img"><picture><source srcset="images/event-decoration-3-600.avif 600w, images/event-decoration-3.avif 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/event-decoration-3-600.webp 600w, images/event-decoration-3.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-decoration-3.jpg" alt="Catering services for events in Bangalore" loading="lazy" width="400" height="300"></picture></div>
             <h3>Catering Services</h3>
             <p>Delicious indoor and outdoor catering for all event sizes. Veg &amp; non-veg options, North &amp; South Indian cuisines, freshly prepared and hygienically served by our experienced catering team.</p>
             <a href="/services#catering" class="btn btn-primary btn-sm">Enquire Now</a>
           </article>
           <article class="service-card reveal reveal-delay-3">
-            <div class="service-card-img"><picture><source srcset="images/event-activities-600.webp 600w, images/event-activities.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-activities.jpg" alt="Fun activities and entertainment for events in Bangalore" loading="lazy" width="400" height="300"></picture></div>
+            <div class="service-card-img"><picture><source srcset="images/event-activities-600.avif 600w, images/event-activities.avif 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/avif"><source srcset="images/event-activities-600.webp 600w, images/event-activities.webp 1200w" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 92vw" type="image/webp"><img src="images/event-activities.jpg" alt="Fun activities and entertainment for events in Bangalore" loading="lazy" width="400" height="300"></picture></div>
             <h3>Fun Activities &amp; Entertainment</h3>
             <p>Make your event unforgettable with magic shows, ball pools, bouncing castles, balloon crafting, pottery, caricature artists, tattoo stations, and professional games hosts for all ages.</p>
             <a href="/services#activities" class="btn btn-primary btn-sm">Enquire Now</a>
           </article>
         </div>
 
-        <!-- All services toggle -->
-        <div style="text-align:center;margin-top:36px;">
-          <button class="btn btn-secondary js-toggle-services">&#9660; Show All 22 Services</button>
-        </div>
-        <div class="services-all-list hidden" aria-label="Full list of services">
+        <!-- All services: first 8 always shown, the rest behind the toggle (JS collapses on load) -->
+        <div class="services-all-list" id="all-services" aria-label="Full list of services">
           <span class="svc-tag">🎈 Decorations</span>
           <span class="svc-tag">📷 Photography</span>
           <span class="svc-tag">🎬 Videography</span>
@@ -408,6 +403,9 @@
           <span class="svc-tag">🌽 Sweet Corn</span>
           <span class="svc-tag">🎊 Naming Ceremony</span>
         </div>
+        <div style="text-align:center;margin-top:28px;">
+          <button type="button" class="btn btn-secondary js-toggle-services" aria-expanded="false" aria-controls="all-services" hidden>&#9660; Show All 22 Services</button>
+        </div>
       </div>
     </section>
 
@@ -418,7 +416,7 @@
         <p class="section-sub">Real reviews from Bangalore families who trusted us with their special moments</p>
         <div class="testimonials-grid">
           <article class="testi-card reveal">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div> <span class="testi-event">Birthday</span>
             <p class="testi-text">"Booked Flowers N Balloons for my son's birthday. They did an amazing job. The balloon decoration was stunning and everything was set up well before time. Undoubtedly one of the best event planners in Bangalore — highly recommended!"</p>
             <div class="testi-author">
               <div class="author-av" aria-hidden="true">S</div>
@@ -429,7 +427,7 @@
             </div>
           </article>
           <article class="testi-card reveal reveal-delay-1">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div> <span class="testi-event">Baby Shower</span>
             <p class="testi-text">"Wonderful flower decoration for our baby shower! The team was very professional, creative, and delivered everything on time. The venue looked absolutely magical. Will definitely book again for our next event."</p>
             <div class="testi-author">
               <div class="author-av av2" aria-hidden="true">P</div>
@@ -465,6 +463,7 @@
             <p>Fill in the details below and our team will call you back with the best quote.</p>
             <form class="js-quote-form" novalidate aria-label="Quote request form">
               <input type="hidden" name="access_key" value="19aa52e4-f825-4768-af09-12bfe7c1aed4">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
               <input type="hidden" name="subject" value="New Lead - Flowers N Balloons Website">
               <input type="hidden" name="from_name" value="Flowers N Balloons Website">
               <div class="form-row">
@@ -567,7 +566,7 @@
                 <span>Mon – Sun: 9:00 AM – 9:00 PM</span>
               </div>
             </div>
-            <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore"
+            <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore+%28from+your+home+page%29"
                class="wa-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
               💬 Chat on WhatsApp
             </a>
@@ -599,7 +598,7 @@
             </div>
           </div>
           <div class="footer-col">
-            <h4>Quick Links</h4>
+            <h2 class="footer-h">Quick Links</h2>
             <ul>
               <li><a href="/">Home</a></li>
               <li><a href="/about">About Us</a></li>
@@ -609,7 +608,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Our Services</h4>
+            <h2 class="footer-h">Our Services</h2>
             <ul>
               <li><a href="/services#decorations">Flower &amp; Balloon Decor</a></li>
               <li><a href="/services#photography">Photography</a></li>
@@ -628,7 +627,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Contact</h4>
+            <h2 class="footer-h">Contact</h2>
             <div class="footer-ci">
               <span class="footer-ci-icon" aria-hidden="true">📱</span>
               <div class="footer-ci-text"><a href="tel:+918867121207">+91 8867121207</a></div>
@@ -647,7 +646,7 @@
     </div>
     <div class="footer-areas">
       <div class="container">
-        <span class="footer-areas-label">Balloon &amp; event decoration in:</span> <a href="/balloon-decoration-sarjapur-road">Sarjapur Road</a> <a href="/balloon-decoration-whitefield">Whitefield</a> <a href="/balloon-decoration-hsr-layout">HSR Layout</a> <a href="/balloon-decoration-koramangala">Koramangala</a> <a href="/balloon-decoration-electronic-city">Electronic City</a> <a href="/balloon-decoration-marathahalli">Marathahalli</a> <a href="/balloon-decoration-indiranagar">Indiranagar</a> <a href="/balloon-decoration-jayanagar">Jayanagar</a>
+        <span class="footer-areas-label">Balloon &amp; event decoration in:</span> <a href="/balloon-decoration-sarjapur-road">Sarjapur Road</a> <a href="/balloon-decoration-whitefield">Whitefield</a> <a href="/balloon-decoration-hsr-layout">HSR Layout</a> <a href="/balloon-decoration-koramangala">Koramangala</a> <a href="/balloon-decoration-electronic-city">Electronic City</a> <a href="/balloon-decoration-marathahalli">Marathahalli</a> <a href="/balloon-decoration-indiranagar">Indiranagar</a> <a href="/balloon-decoration-jayanagar">Jayanagar</a> <a href="/balloon-decoration-yelahanka">Yelahanka</a> <a href="/balloon-decoration-hebbal">Hebbal</a> <a href="/balloon-decoration-rr-nagar">RR Nagar</a> <a href="/balloon-decoration-mysore-road">Mysore Road</a> <a href="/balloon-decoration-sadashivanagar">Sadashivanagar</a> <a href="/balloon-decoration-malleshwaram">Malleshwaram</a> <a href="/balloon-decoration-jp-nagar">JP Nagar</a> <a href="/balloon-decoration-bannerghatta-road">Bannerghatta Road</a> <a href="/balloon-decoration-kalyan-nagar">Kalyan Nagar</a> <a href="/balloon-decoration-frazer-town">Frazer Town</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -663,14 +662,23 @@
   </footer>
 
   <!-- WhatsApp Float -->
-  <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore"
+  <aside aria-label="WhatsApp chat">
+  <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore+%28from+your+home+page%29"
      class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <span class="wa-float-icon" aria-hidden="true">💬</span>
     <span class="wa-float-text">WhatsApp Us</span>
   </a>
+  </aside>
+
+  <!-- Mobile contact bar (shown under 768px; replaces the WhatsApp float there) -->
+  <nav class="cta-bar" aria-label="Quick contact">
+    <a href="tel:+918867121207" class="cta-bar-call"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a>
+    <a href="https://wa.me/918867121207?text=Hi%2C+I+want+to+enquire+about+event+decoration+in+Bangalore+%28from+your+home+page%29" class="cta-bar-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
+    <a href="#quote" class="cta-bar-quote"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg><span>Get Quote</span></a>
+  </nav>
 
   <script src="js/lead-alert.js?v=7d9627a8" defer></script>
-  <script src="js/main.min.js?v=d82b5222" defer></script>
+  <script src="js/main.min.js?v=8d507b0e" defer></script>
   <script src="js/exit-popup.min.js?v=c169c1f5" defer></script>
   <script src="js/theme.js?v=57652fae" defer></script>
 </body>

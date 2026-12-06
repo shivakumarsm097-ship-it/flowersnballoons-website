@@ -161,6 +161,14 @@ p{color:var(--ink-mute);}
   background:
     linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
     url('../images/hero-bg.webp?v=1c4ff491') center/cover no-repeat!important;
+  /* AVIF where supported (93 KB vs 162 KB WebP); browsers without image-set type() keep the line above */
+  background-image:linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
+    image-set(url('../images/hero-bg.avif') type('image/avif'), url('../images/hero-bg.webp?v=1c4ff491') type('image/webp'))!important;
+}
+/* Phones: 800px-wide hero (47 KB AVIF) instead of the 1200px one */
+@media (max-width:700px){
+  .hero,.lp-hero{background-image:linear-gradient(160deg, rgba(43,21,48,.72) 0%, rgba(140,16,72,.58) 55%, rgba(91,22,96,.66) 100%),
+    image-set(url('../images/hero-bg-800.avif') type('image/avif'), url('../images/hero-bg-800.webp') type('image/webp'))!important;}
 }
 .hero::after,.lp-hero::after{display:none!important;}
 .hero-dots{opacity:.25;}
@@ -373,7 +381,7 @@ a.lp-feat:hover{border-color:var(--magenta)!important;transform:translateY(-2px)
 .error-title{color:var(--ink-hi)!important;}
 .error-desc{color:var(--ink-mute)!important;}
 .quick-links{border-radius:var(--radius-lg)!important;}
-.quick-links h3{color:var(--magenta)!important;}
+.quick-links h3,.quick-links h2{color:var(--magenta)!important;}
 .quick-links ul{list-style:none;}
 .quick-links ul li a{background:#fff!important;border:1px solid var(--glass-line)!important;color:var(--ink)!important;}
 .quick-links ul li a:hover{border-color:var(--magenta)!important;color:var(--magenta)!important;}
@@ -407,3 +415,115 @@ body > footer a{color:var(--magenta)!important;}
 
 /* small logo in the 404 / thank-you footers */
 .footer-mini-logo{display:block;margin:0 auto 8px;width:40px;height:40px;}
+
+/* occasion cards with a real photo: full-bleed banner at the top of the card */
+.usp-card .occasion-photo{
+  margin:-22px -22px 16px;width:calc(100% + 44px);aspect-ratio:4/3;overflow:hidden;
+  border-radius:16px 16px 0 0;background:var(--magenta-soft);
+}
+.usp-card .occasion-photo img,.usp-card .occasion-photo picture{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.usp-card:hover .occasion-photo img{transform:scale(1.04);}
+
+/* ── Mobile contact bar: Call · WhatsApp · Get Quote (under 768px only) ── */
+.cta-bar{display:none;}
+#quote,#lp-form{scroll-margin-top:84px;}
+@media (max-width:767px){
+  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:990;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:6px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(43,21,48,.1);box-shadow:0 -6px 20px rgba(43,21,48,.12);}
+  .cta-bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;border-radius:12px;
+    font:600 .9rem/1.1 var(--font);text-decoration:none;white-space:nowrap;}
+  .cta-bar svg{width:18px;height:18px;flex-shrink:0;}
+  .cta-bar-call{background:linear-gradient(135deg,#d81b60 0%,#ad1457 100%);color:#fff!important;}
+  .cta-bar-wa{background:#1b7f45;color:#fff!important;}
+  .cta-bar-quote{background:linear-gradient(135deg,var(--marigold-hi),var(--marigold));color:var(--plum)!important;}
+  .cta-bar a:focus-visible{outline:3px solid var(--plum);outline-offset:2px;}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom));}
+  .wa-float{display:none!important;}
+  .mobile-nav.open ~ .cta-bar{display:none;}
+}
+@media print{.cta-bar{display:none!important;}}
+
+/* Homepage services list: first 8 shown, rest behind "Show All 22 Services" */
+.services-all-list.is-collapsed .svc-tag:nth-child(n+9){display:none;}
+@media (max-width:480px){.services-all-list{grid-template-columns:1fr 1fr;gap:10px;}.services-all-list .svc-tag{padding-left:8px;padding-right:8px;font-size:.85rem;}}
+
+/* Quote forms: long submit labels wrap instead of spilling out (seen at 360px) */
+.js-quote-form [type="submit"]{white-space:normal;line-height:1.25;text-align:center;}
+/* Shown when the form service fails: call / WhatsApp fallback */
+.form-fail{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdecea;border:1px solid #f5c2bd;color:var(--ink);text-align:left;}
+.form-fail strong{display:block;color:#b3261e;font-size:1rem;}
+.form-fail p{margin:4px 0 10px;font-size:.9rem;color:var(--ink)!important;}
+.form-fail-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.form-fail-actions .btn{flex:1 1 150px;min-height:44px;white-space:normal;}
+
+/* Gallery lightbox */
+.lp-gallery-photo[role="button"]{cursor:zoom-in;}
+.lp-gallery-photo[role="button"]:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;}
+dialog.lb{padding:0;border:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100vh;max-height:100dvh;background:transparent;overflow:hidden;}
+dialog.lb::backdrop{background:rgba(20,8,24,.96);}
+.lb-fig{position:absolute;inset:60px 64px 56px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.lb-pic picture,.lb-pic img{display:block;}
+.lb-pic img{max-width:calc(100vw - 128px);max-height:calc(100dvh - 190px);width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.lb-cap{color:#fff;font:500 .95rem/1.45 var(--font);text-align:center;margin-top:14px;max-width:680px;}
+.lb-count{position:absolute;top:22px;left:20px;margin:0;color:rgba(255,255,255,.85);font:600 .9rem/1 var(--font);}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.16);color:#fff;font:400 30px/1 var(--font);cursor:pointer;display:grid;place-items:center;}
+.lb-btn:hover{background:rgba(255,255,255,.28);}
+.lb-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;}
+.lb-close{top:10px;right:10px;}
+.lb-prev{left:8px;top:50%;transform:translateY(-50%);}
+.lb-next{right:8px;top:50%;transform:translateY(-50%);}
+@media (max-width:600px){
+  .lb-fig{inset:56px 10px 76px;}
+  .lb-pic img{max-width:calc(100vw - 20px);max-height:calc(100dvh - 210px);}
+  .lb-prev,.lb-next{top:auto;bottom:14px;transform:none;}
+  .lb-prev{left:calc(50% - 60px);} .lb-next{right:calc(50% - 60px);}
+}
+
+/* Testimonials: optional event tag and Google link on each card; sideways
+   swipe on phones; more than 6 cards collapse behind a button on wider screens */
+.testi-event{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--magenta-soft);color:var(--magenta);font:600 .72rem/1.5 var(--font);vertical-align:middle;}
+.testi-source{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:600;color:var(--magenta)!important;text-decoration:underline;}
+.testi-more{text-align:center;margin-top:24px;}
+@media (max-width:639px){
+  .testimonials-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding:6px 4px 16px;margin:0 -4px;-webkit-overflow-scrolling:touch;}
+  .testimonials-grid>.testi-card{flex:0 0 86%;scroll-snap-align:center;}
+  .testimonials-grid:focus-visible{outline:3px solid var(--magenta);outline-offset:4px;border-radius:12px;}
+  .testi-more{display:none;}
+}
+@media (min-width:640px){
+  .testimonials-grid.is-collapsed>.testi-card:nth-child(n+7){display:none;}
+}
+
+/* ── Accessibility ── */
+/* Skip link: hidden until focused with the keyboard */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:2000;padding:12px 18px;border-radius:12px;background:var(--plum);color:#fff!important;font:600 .95rem/1.2 var(--font);box-shadow:0 8px 24px rgba(43,21,48,.3);}
+.skip-link:focus{top:12px;}
+main:focus{outline:none;}
+/* Visible keyboard focus everywhere; marigold on the dark bands */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible,select:focus-visible,input[type="checkbox"]:focus-visible{outline:3px solid var(--magenta);outline-offset:2px;}
+:is(.footer,.hero,.lp-hero,.promo-bar,.page-hero,footer,.lp-header,.cta-band) :is(a,button):focus-visible{outline-color:var(--marigold);}
+/* Footer column headings are h2 now (were h4): keep the old look */
+.footer-col h2.footer-h{color:#fff!important;font-size:.9rem!important;font-weight:600!important;line-height:1.4;margin:0 0 12px;letter-spacing:normal;}
+/* Tap targets of at least 44px */
+.btn,.btn-sm{min-height:44px;}
+.hamburger{min-width:44px;min-height:44px;justify-content:center;align-items:center;}
+.social-a{width:44px!important;height:44px!important;}
+.lp-logo{min-height:44px;}
+.footer-col ul li{margin-bottom:0!important;}
+.footer-col ul li a,.footer-ci-text a,.footer-legal a,.breadcrumb a,.info-body a{display:inline-flex;align-items:center;min-height:44px;}
+.footer-areas a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;}
+/* Links inside running text are underlined, not told apart by colour alone */
+main :is(p,li,td,dd) > a:not(.btn):not([class*="btn"]){text-decoration:underline;text-underline-offset:2px;}
+/* Services "at a glance" items are h3 now (were h4): keep the old look */
+.svc-item h3{font-size:.825rem!important;line-height:1.3;margin:0;font-weight:600;color:var(--ink-hi)!important;}
+.skip-link{min-height:44px;display:inline-flex;align-items:center;}
+.input{min-height:44px;}
+.nav a,.promo-bar a,.ty-logo,.info-card a,.footer-col ul li a{display:inline-flex;align-items:center;min-height:44px;}
+.footer-col ul li a{min-width:44px;}
+a[href^="tel:"]:not(p a):not(.btn):not(.cta-bar a){display:inline-flex;align-items:center;min-height:44px;}
+.ty-footer p a{text-decoration:underline;text-underline-offset:2px;}
+.breadcrumb a{min-width:44px;justify-content:center;}
+.social-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+a.svc-tag{min-height:44px;}
+footer p a:not(.btn){text-decoration:underline;text-underline-offset:2px;}

@@ -41,19 +41,54 @@
     });
   }
 
-  // Track phone call clicks
-  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      gtag('event', 'phone_call_click', { event_category: 'lead', event_label: window.location.pathname });
-    });
-  });
+  // Call / WhatsApp / form events: see LEAD EVENT TRACKING below
+})();
 
-  // Track WhatsApp clicks
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      gtag('event', 'whatsapp_click', { event_category: 'lead', event_label: window.location.pathname });
-    });
-  });
+/* === LEAD EVENT TRACKING (GA4) ===
+   One helper, window.fnbTrack(name, params), adds the same context to
+   every lead event: page_path, page_type, occasion. Clicks are caught
+   with one delegated listener, so links added later (sticky bar, the
+   form-failure panel, the exit popup) are tracked too.
+   Events: phone_call_click, whatsapp_click (+ link_location),
+   form_submit, form_submit_failed, gallery_open.
+   Full list and setup notes: docs/MEASUREMENT.md */
+(function () {
+  var OCCASIONS = {
+    'lp-birthday': 'birthday', 'lp-wedding': 'wedding', 'lp-engagement': 'engagement',
+    'lp-haldi': 'haldi', 'lp-babyshower': 'baby shower', 'lp-babywelcome': 'baby welcome',
+    'lp-namingceremony': 'naming ceremony', 'lp-housewarming': 'housewarming',
+    'lp-corporate': 'corporate', 'lp-community': 'community'
+  };
+  var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
+  var pageType = page === 'index' ? 'home'
+    : OCCASIONS[page] ? 'occasion'
+    : page.indexOf('balloon-decoration-') === 0 ? 'area' : 'other';
+  var occasion = OCCASIONS[page] || (pageType === 'area' ? 'area: ' + page.slice(19).replace(/-/g, ' ') : 'general');
+
+  window.fnbTrack = function (name, params) {
+    var p = { page_path: location.pathname, page_type: pageType, occasion: occasion,
+              event_category: 'lead', event_label: location.pathname };
+    for (var k in params || {}) if (params[k] !== undefined && params[k] !== '') p[k] = params[k];
+    if (typeof window.gtag === 'function') window.gtag('event', name, p);
+  };
+
+  // Where on the page a link sits, for the link_location parameter
+  var PLACES = [['.cta-bar', 'sticky_bar'], ['.wa-float', 'float_button'], ['.form-fail', 'form_failure'],
+    ['.mobile-nav', 'mobile_menu'], ['.header, .lp-header', 'header'], ['.hero, .lp-hero', 'hero'],
+    ['footer', 'footer'], ['form, .info-card, .form-card, #quote, #lp-form', 'contact_section']];
+  function place(a) {
+    for (var i = 0; i < PLACES.length; i++) if (a.closest(PLACES[i][0])) return PLACES[i][1];
+    var popup = a.closest('[class*="popup"], [id*="popup"]');
+    return popup ? 'exit_popup' : 'page_body';
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) window.fnbTrack('phone_call_click', { link_location: place(a) });
+    else if (href.indexOf('wa.me/') !== -1) window.fnbTrack('whatsapp_click', { link_location: place(a) });
+  }, true);
 })();
 
 /* === HEADER SCROLL SHADOW === */
@@ -115,9 +150,13 @@
   const list = document.querySelector('.services-all-list');
   if (!btn || !list) return;
 
+  // First 8 services stay visible; the rest open with the button
+  list.classList.add('is-collapsed');
+  btn.hidden = false;
   btn.addEventListener('click', () => {
-    const hidden = list.classList.toggle('hidden');
-    btn.textContent = hidden ? '▼ Show All 22 Services' : '▲ Hide Services List';
+    const collapsed = list.classList.toggle('is-collapsed');
+    btn.setAttribute('aria-expanded', String(!collapsed));
+    btn.textContent = collapsed ? '▼ Show All 22 Services' : '▲ Hide Services List';
   });
 })();
 
@@ -172,98 +211,277 @@
 
 /* === FORM VALIDATION & SUBMIT === */
 (function () {
-  /* Backend lead capture — every submission also lands in the agent
-     backend's database (flowersnballoons-agents on Railway), which runs
-     lead follow-up automatically. Web3Forms below stays as the email
-     fallback so no lead is ever lost even if the backend is down.
-     Set to '<railway-domain>/webhooks/web-form' after deploy. */
-  var BACKEND_FORM_URL = '';
+  var PHONE = '918867121207';
 
-  function postToBackend(form) {
-    if (!BACKEND_FORM_URL) return;
-    var f = new FormData(form);
-    try {
-      fetch(BACKEND_FORM_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: f.get('name') || '',
-          phone: f.get('phone') || f.get('mobile') || '',
-          email: f.get('email') || '',
-          service: f.get('service') || '',
-          message: f.get('message') || '',
-          source: location.pathname.split('/').pop() || 'homepage',
-        }),
-        keepalive: true,
-      }).catch(function () {});
-    } catch (e) {}
+  // Local date as YYYY-MM-DD (event dates can't be in the past)
+  var d = new Date();
+  var TODAY = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+  // Accept "+91 98765 43210", "098765 43210", "9876543210": keep the 10-digit mobile number
+  function normPhone(v) {
+    var n = v.replace(/\D/g, '');
+    if (n.length === 12 && n.indexOf('91') === 0) n = n.slice(2);
+    else if (n.length === 11 && n.charAt(0) === '0') n = n.slice(1);
+    return n;
   }
 
-  document.querySelectorAll('.js-quote-form').forEach(form => {
-    const successMsg = form.querySelector('.form-success-msg');
+  function formEventType(form) {
+    var s = form.querySelector('[name="event_type"]');
+    return s ? s.value : '';
+  }
 
-    form.addEventListener('submit', e => {
+  function errFor(form, field) {
+    return form.querySelector('.field-err[data-err="' + field.name + '"]');
+  }
+
+  function check(form, field) {
+    var val = field.value.trim();
+    var msg = '';
+    if (!val) {
+      msg = 'This field is required.';
+    } else if (field.dataset.pattern) {
+      var test = field.type === 'tel' ? normPhone(val) : val;
+      if (!new RegExp(field.dataset.pattern).test(test)) msg = field.dataset.patternMsg || 'Invalid format.';
+    } else if (field.type === 'date' && val < TODAY) {
+      msg = 'Please choose today or a future date.';
+    }
+    var err = errFor(form, field);
+    if (err) { err.textContent = msg; err.classList.toggle('show', !!msg); }
+    field.classList.toggle('is-error', !!msg);
+    if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  // Shown when the form service fails: the visitor's details go straight to WhatsApp instead
+  function showFailure(form) {
+    var box = form.querySelector('.form-fail');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'form-fail';
+      box.setAttribute('role', 'alert');
+      form.appendChild(box);
+    }
+    var f = new FormData(form);
+    var lines = ['Hi, I tried to send an enquiry on your website but it did not go through.'];
+    [['Name', 'name'], ['Phone', 'phone'], ['Event', 'event_type'], ['Date', 'event_date'], ['Budget', 'budget'], ['Details', 'message']].forEach(function (p) {
+      var v = (f.get(p[1]) || '').toString().trim();
+      if (v) lines.push(p[0] + ': ' + v);
+    });
+    lines.push('Page: ' + location.pathname);
+    var wa = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+    box.innerHTML = '<strong>Sorry, your enquiry didn’t send.</strong>' +
+      '<p>Please reach us directly. We reply fast, 9 AM – 9 PM.</p>' +
+      '<div class="form-fail-actions">' +
+      '<a class="btn btn-primary" href="tel:+' + PHONE + '">Call +91 8867121207</a>' +
+      '<a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">Send on WhatsApp</a>' +
+      '</div>';
+    box.hidden = false;
+  }
+
+  document.querySelectorAll('.js-quote-form').forEach(function (form) {
+    var fields = form.querySelectorAll('[data-required]');
+
+    fields.forEach(function (field) {
+      // Tie each field to its error text for screen readers
+      var err = errFor(form, field);
+      if (err && field.id) {
+        err.id = field.id + '-err';
+        field.setAttribute('aria-describedby', err.id);
+      }
+      if (field.type === 'date') field.min = TODAY;
+      // Check a field when the visitor leaves it (only once they've typed something)
+      field.addEventListener('blur', function () { if (field.value.trim() || field.classList.contains('is-error')) check(form, field); });
+      // Clear the error as soon as the value becomes valid
+      field.addEventListener('input', function () { if (field.classList.contains('is-error')) check(form, field); });
+      field.addEventListener('change', function () { if (field.classList.contains('is-error')) check(form, field); });
+    });
+
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      let valid = true;
+      var firstBad = null;
+      fields.forEach(function (field) { if (!check(form, field) && !firstBad) firstBad = field; });
+      if (firstBad) { firstBad.focus(); return; }
 
-      form.querySelectorAll('[data-required]').forEach(field => {
-        const err = form.querySelector('.field-err[data-err="' + field.name + '"]');
-        const val = field.value.trim();
-        let msg = '';
+      // Honeypot: real visitors never see or tick this box
+      var hp = form.querySelector('[name="botcheck"]');
+      if (hp && hp.checked) return;
 
-        if (!val) {
-          msg = 'This field is required.';
-        } else if (field.dataset.pattern) {
-          if (!new RegExp(field.dataset.pattern).test(val)) {
-            msg = field.dataset.patternMsg || 'Invalid format.';
-          }
-        }
+      var phone = form.querySelector('input[type="tel"]');
+      if (phone) phone.value = normPhone(phone.value);
 
-        if (err) { err.textContent = msg; err.classList.toggle('show', !!msg); }
-        field.classList.toggle('is-error', !!msg);
-        if (msg) valid = false;
-      });
-
-      if (!valid) return;
+      var fail = form.querySelector('.form-fail');
+      if (fail) fail.hidden = true;
 
       // Let js/lead-alert.js send the WhatsApp alert right away (independent of the email service)
       document.dispatchEvent(new CustomEvent('fnb:lead', { detail: { form: form } }));
 
-      const submitBtn = form.querySelector('[type="submit"]');
-      const origLabel = submitBtn.dataset.label || submitBtn.textContent;
+      var submitBtn = form.querySelector('[type="submit"]');
+      var origLabel = submitBtn.dataset.label || submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
 
-      const data = new FormData(form);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-        .then(res => res.json())
-        .then(json => {
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
           // Web3Forms answers 200 with success:false (e.g. missing access key): treat as failure,
           // don't send the visitor to the thank-you page as if the enquiry went through
-          if (!json || !json.success) throw new Error((json && json.message) || 'Form service rejected the submission');
-          // Fire GA4 lead event before redirect
-          if (typeof gtag === 'function') {
-            gtag('event', 'form_submit', { event_category: 'lead', event_label: window.location.pathname });
+          if (!json || !json.success) {
+            var rej = new Error((json && json.message) || 'Form service rejected the submission');
+            rej.name = 'Rejected';
+            throw rej;
           }
-          // Also store the lead in the agent backend (fire-and-forget)
-          postToBackend(form);
+          if (timer) clearTimeout(timer);
+          // Fire GA4 lead event before redirect
+          window.fnbTrack('form_submit', { form_event_type: formEventType(form), form_name: form.getAttribute('aria-label') });
+          submitBtn.textContent = '✓ Sent! Taking you on…';
+          var ok = form.querySelector('.form-success-msg');
+          if (ok) ok.classList.add('show');
           // Redirect to thank-you page (Google Ads conversion fires there)
-          window.location.href = 'thank-you.html';
+          setTimeout(function () { window.location.href = 'thank-you.html'; }, 700);
         })
-        .catch(() => {
+        .catch(function (err) {
+          if (timer) clearTimeout(timer);
+          window.fnbTrack('form_submit_failed', {
+            form_event_type: formEventType(form), form_name: form.getAttribute('aria-label'),
+            error_type: !err ? 'network' : err.name === 'AbortError' ? 'timeout' : err.name === 'Rejected' ? 'rejected' : 'network',
+            error_message: String((err && err.message) || '').slice(0, 100)
+          });
+          form.removeAttribute('aria-busy');
           submitBtn.disabled = false;
           submitBtn.textContent = origLabel;
-          alert('Something went wrong. Please call us at +91 8867121207.');
+          showFailure(form);
         });
     });
+  });
+})();
 
-    /* Clear error on input */
-    form.querySelectorAll('[data-required]').forEach(field => {
-      field.addEventListener('input', () => {
-        field.classList.remove('is-error');
-        const err = form.querySelector('.field-err[data-err="' + field.name + '"]');
-        if (err) { err.textContent = ''; err.classList.remove('show'); }
-      });
+/* === GALLERY LIGHTBOX ===
+   Tap or press Enter on a gallery photo to view it full size, with its
+   description as the caption. Arrow keys / swipe move between photos,
+   Esc or the backdrop closes. Uses the native <dialog>, so focus stays
+   inside while open and returns to the photo afterwards. */
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.lp-gallery-photo'));
+  if (!tiles.length || typeof HTMLDialogElement !== 'function') return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lb';
+  dlg.setAttribute('aria-label', 'Photo viewer');
+  dlg.innerHTML = '<figure class="lb-fig"><div class="lb-pic"></div><figcaption class="lb-cap"></figcaption></figure>' +
+    '<p class="lb-count" aria-live="polite"></p>' +
+    '<button type="button" class="lb-btn lb-close" aria-label="Close photo viewer">&times;</button>' +
+    '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#8249;</button>' +
+    '<button type="button" class="lb-btn lb-next" aria-label="Next photo">&#8250;</button>';
+  document.body.appendChild(dlg);
+  var pic = dlg.querySelector('.lb-pic'), cap = dlg.querySelector('.lb-cap'), count = dlg.querySelector('.lb-count');
+  var set = [], idx = 0, opener = null;
+
+  function show(i) {
+    idx = (i + set.length) % set.length;
+    var src = set[idx].querySelector('picture') || set[idx].querySelector('img');
+    var clone = src.cloneNode(true);
+    // Let the browser pick the largest file (AVIF/WebP/JPG) for the full-screen view
+    Array.prototype.forEach.call(clone.querySelectorAll('source'), function (s) { s.sizes = '100vw'; });
+    var img = clone.tagName === 'IMG' ? clone : clone.querySelector('img');
+    img.removeAttribute('loading');
+    img.removeAttribute('width');
+    img.removeAttribute('height');
+    pic.innerHTML = '';
+    pic.appendChild(clone);
+    cap.textContent = img.alt || '';
+    count.textContent = 'Photo ' + (idx + 1) + ' of ' + set.length;
+    var file = (img.getAttribute('src') || '').split('/').pop().split('?')[0].replace(/\.\w+$/, '');
+    if (window.fnbTrack) window.fnbTrack('gallery_open', { image: file, gallery: set.gallery });
+  }
+
+  function open(tile) {
+    var grid = tile.closest('.lp-gallery-grid') || document;
+    set = Array.prototype.slice.call(grid.querySelectorAll('.lp-gallery-photo'));
+    var sec = tile.closest('section');
+    var h = sec && sec.querySelector('h2');
+    set.gallery = h ? h.textContent.trim() : 'gallery';
+    opener = tile;
+    show(set.indexOf(tile));
+    dlg.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    dlg.querySelector('.lb-close').focus();
+  }
+
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    pic.innerHTML = '';
+    if (opener) opener.focus();
+  });
+  dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  dlg.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  // Click on the dark area around the photo closes the viewer
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-fig')) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;
+  dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  tiles.forEach(function (tile) {
+    var img = tile.querySelector('img');
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    tile.setAttribute('aria-label', 'View larger photo: ' + (img && img.alt ? img.alt : 'decoration photo'));
+    tile.addEventListener('click', function () { open(tile); });
+    tile.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(tile); }
+    });
+  });
+})();
+
+/* === TESTIMONIALS ===
+   Phones: the cards scroll sideways, so the strip gets a label and can be
+   scrolled with the keyboard. Wider screens: with more than 6 reviews,
+   the rest sit behind a "Show all reviews" button. Card format and how
+   to add reviews: docs/TESTIMONIALS.md */
+(function () {
+  document.querySelectorAll('.testimonials-grid').forEach(function (grid, n) {
+    var cards = grid.querySelectorAll('.testi-card');
+    function label() {
+      // Only the phone layout (flex strip) scrolls; the desktop grid can overhang a few px from card shadows
+      if (getComputedStyle(grid).display === 'flex' && grid.scrollWidth > grid.clientWidth + 20) {
+        grid.setAttribute('tabindex', '0');
+        grid.setAttribute('role', 'region');
+        grid.setAttribute('aria-label', 'Client reviews, ' + cards.length + ' in all. Scroll sideways for more.');
+      } else {
+        grid.removeAttribute('tabindex');
+        grid.removeAttribute('role');
+        grid.removeAttribute('aria-label');
+      }
+    }
+    label();
+    // The full stylesheet loads after this runs, so watch the strip's size rather than the page load
+    if ('ResizeObserver' in window) new ResizeObserver(label).observe(grid);
+    else window.addEventListener('resize', label, { passive: true });
+
+    if (cards.length <= 6) return;
+    if (!grid.id) grid.id = 'reviews-list-' + n;
+    grid.classList.add('is-collapsed');
+    var wrap = document.createElement('p');
+    wrap.className = 'testi-more';
+    wrap.innerHTML = '<button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="' + grid.id + '">Show all ' + cards.length + ' reviews</button>';
+    grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    var btn = wrap.firstChild;
+    btn.addEventListener('click', function () {
+      var collapsed = grid.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? 'Show all ' + cards.length + ' reviews' : 'Show fewer reviews';
     });
   });
 })();
