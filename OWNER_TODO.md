@@ -46,14 +46,14 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 
 ## 6. Photos
 
-6 gallery tiles still show an emoji instead of a photo. Send real event photos for these. Add them with `scripts/place_photo.py`, which compresses them.
+5 gallery tiles still show an emoji instead of a photo. Send real event photos for these. Add them with `scripts/place_photo.py`, which compresses them.
 
 | Page | Tiles still needing a photo |
 |---|---|
 | `lp-babyshower.html` | 1 |
 | `lp-engagement.html` | 2 |
 | `lp-haldi.html` | 1 |
-| `lp-wedding.html` | 2 |
+| `lp-wedding.html` | 1 |
 
 Only your own photos. No stock or AI images.
 
