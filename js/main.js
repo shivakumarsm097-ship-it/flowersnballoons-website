@@ -314,7 +314,7 @@
    the lead for the owner's admin page. Until AGENTS_WEBHOOK_URL is set, nothing is sent.
    submission_id lets the service ignore a repeat of the same enquiry. */
 (function () {
-  var AGENTS_WEBHOOK_URL = '';   // e.g. 'https://<railway-domain>/webhooks/website'
+  var AGENTS_WEBHOOK_URL = 'https://web-production-274450f7.up.railway.app/webhooks/website';
   if (!AGENTS_WEBHOOK_URL) return;
   var KEYS = ['name', 'phone', 'email', 'event_type', 'event_date', 'guests', 'services', 'budget', 'message', 'botcheck'];
   function newId() {
