@@ -545,3 +545,5 @@ footer p a:not(.btn){text-decoration:underline;text-underline-offset:2px;}
 .svc-chip.is-on::before{content:"✓";margin-right:6px;font-weight:700;}
 .svc-chip:has(input:focus-visible){outline:3px solid var(--magenta);outline-offset:2px;}
 .svc-dd-done{flex-basis:100%;min-height:44px;margin-top:4px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;}
+.consent-wa{display:flex;align-items:flex-start;gap:10px;margin:0 0 16px;font-size:.9rem;line-height:1.4;color:var(--text-light,#555);cursor:pointer;}
+.consent-wa input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--magenta);cursor:pointer;}
