@@ -46,19 +46,7 @@ Things only the owner can do. Work top to bottom. Tick items off by changing `[ 
 
 ## 6. Photos
 
-16 gallery tiles still show an emoji instead of a photo. Send real event photos for these. Add them with `scripts/place_photo.py`, which compresses them.
-
-| Page | Tiles still needing a photo |
-|---|---|
-| `lp-babyshower.html` | 1 |
-| `lp-babywelcome.html` | 2 |
-| `lp-community.html` | 2 |
-| `lp-corporate.html` | 2 |
-| `lp-engagement.html` | 2 |
-| `lp-haldi.html` | 1 |
-| `lp-housewarming.html` | 2 |
-| `lp-namingceremony.html` | 2 |
-| `lp-wedding.html` | 2 |
+Done: every occasion page gallery and every homepage occasion card now shows your own photos (no emoji or generic stock tiles left). To swap a photo later, use `scripts/place_photo.py`, which compresses it.
 
 Only your own photos. No stock or AI images.
 
