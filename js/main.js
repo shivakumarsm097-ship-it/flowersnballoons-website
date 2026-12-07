@@ -309,6 +309,42 @@
 })();
 
 
+/* === AI AGENTS WEBHOOK (private fnb-agents service) ===
+   Every enquiry that passes validation is also sent to the agents service, which stores
+   the lead for the owner's admin page. Until AGENTS_WEBHOOK_URL is set, nothing is sent.
+   submission_id lets the service ignore a repeat of the same enquiry. */
+(function () {
+  var AGENTS_WEBHOOK_URL = '';   // e.g. 'https://<railway-domain>/webhooks/website'
+  if (!AGENTS_WEBHOOK_URL) return;
+  var KEYS = ['name', 'phone', 'email', 'event_type', 'event_date', 'guests', 'services', 'budget', 'message', 'botcheck'];
+  function newId() {
+    if (window.crypto && crypto.getRandomValues) {
+      var a = new Uint8Array(12); crypto.getRandomValues(a);
+      return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    return String(Date.now()) + String(Math.random()).slice(2, 12);
+  }
+  document.addEventListener('fnb:lead', function (e) {
+    try {
+      var form = e.detail && e.detail.form;
+      if (!form) return;
+      var fd = new FormData(form);
+      var body = new URLSearchParams();
+      KEYS.forEach(function (k) { body.append(k, String(fd.get(k) || '').trim()); });
+      body.append('consent_whatsapp', fd.get('consent_whatsapp') ? 'yes' : '');
+      body.append('page', location.pathname || '/');
+      body.append('form', form.getAttribute('aria-label') || '');
+      // Same id when the visitor retries the SAME enquiry (stored once); new id if they changed anything
+      var sig = body.toString();
+      if (!form.dataset.fnbSid || form.dataset.fnbSig !== sig) { form.dataset.fnbSid = newId(); form.dataset.fnbSig = sig; }
+      body.append('submission_id', form.dataset.fnbSid);
+      // no-cors + keepalive: fire-and-forget, survives the redirect to the thank-you page
+      fetch(AGENTS_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {});
+    } catch (err) { /* the agents service must never break the form */ }
+  });
+})();
+
+
 /* === FORM VALIDATION & SUBMIT === */
 (function () {
   var PHONE = '918867121207';
